@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "HWTestManager 내부 구조",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/hwtestmanager-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "HTMSS · orchestration"
+        },
+        "database": {
+          "label": "테스트 설정"
+        },
+        "security": {
+          "label": "실패 반응"
+        },
+        "external": {
+          "label": "EcuM · MCAL · 벤더"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "ecum",
+      "type": "external",
+      "label": "EcuM",
+      "sublabel": "startup · shutdown orchestration",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "explanation": "HTMSS 호출 시점과 순서를 결정한다. startup/shutdown에서 Init·StartTest·GetTestStatus를 호출하고 실패 시 error hook을 부른다."
+    },
+    {
+      "id": "bswm",
+      "type": "external",
+      "label": "BswM",
+      "sublabel": "shutdown target",
+      "pos": [
+        40,
+        170
+      ],
+      "size": [
+        220,
+        64
+      ],
+      "explanation": "HWTEST_OFF와 HWTEST_RESET shutdown target을 선택해 shutdown test를 정상 종료 흐름에 포함한다."
+    },
+    {
+      "id": "swc",
+      "type": "backend",
+      "label": "Application SWC",
+      "sublabel": "결과 평가 · NVM/DEM",
+      "pos": [
+        40,
+        430
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "explanation": "RTE의 GetTestStatus service로 결과를 조회하고 safe state·degradation·NVM/DEM 보고를 결정한다. 이 책임은 HTMSS 범위 밖이다."
+    },
+    {
+      "id": "htmss",
+      "type": "backend",
+      "label": "HTMSS Core",
+      "sublabel": "Init · StartTest · GetTestStatus",
+      "emphasis": true,
+      "pos": [
+        360,
+        100
+      ],
+      "size": [
+        250,
+        100
+      ],
+      "explanation": "테스트를 직접 구현하지 않고 MSTP 설정·실행 trigger·결과 수집·상태 관리를 담당한다. 모듈 상태는 UNINIT/INIT/BUSY/IDLE다."
+    },
+    {
+      "id": "cfg",
+      "type": "database",
+      "label": "Test Configuration",
+      "sublabel": "TestGroup · TestSignature",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "explanation": "startup/shutdown 테스트 set과 대상 hardware resource를 정의한다. SWS 10.1의 설정은 예시이며 벤더/integrator가 확장한다."
+    },
+    {
+      "id": "hook",
+      "type": "security",
+      "label": "Error Hook",
+      "sublabel": "Startup · Shutdown",
+      "pos": [
+        360,
+        410
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "explanation": "HTMSS_StartupTestErrorHook과 HTMSS_ShutdownTestErrorHook. reset/halt/safe state 결정은 integrator와 system safety concept이 맡는다."
+    },
+    {
+      "id": "wrap",
+      "type": "backend",
+      "label": "MSTP Wrapper",
+      "sublabel": "AUTOSAR ↔ vendor",
+      "pos": [
+        680,
+        40
+      ],
+      "size": [
+        240,
+        70
+      ],
+      "explanation": "벤더 MSTP를 AUTOSAR 모듈에서 호출 가능한 형태로 감싼다. 테스트 설정·진행 상태·결과를 중계한다."
+    },
+    {
+      "id": "mstp",
+      "type": "external",
+      "label": "MSTP",
+      "sublabel": "MCU BIST · 진단 test",
+      "pos": [
+        680,
+        160
+      ],
+      "size": [
+        240,
+        70
+      ],
+      "explanation": "반도체 벤더가 제공하는 실제 hardware test package. AUTOSAR 모듈이 아닐 수 있고 test 실행과 결과 생성을 담당한다."
+    },
+    {
+      "id": "mcu",
+      "type": "external",
+      "label": "Mcu",
+      "sublabel": "GetResetReason",
+      "pos": [
+        680,
+        290
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "explanation": "마지막 reset 원인을 제공한다. HTMSS는 MCU_HWTEST_RESET 여부로 shutdown test 결과 수집 경로를 판단한다."
+    },
+    {
+      "id": "det",
+      "type": "external",
+      "label": "Det",
+      "sublabel": "ReportError",
+      "pos": [
+        680,
+        390
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "explanation": "development error를 보고한다. 대표 오류는 NOT_INIT·NULL_POINTER·PARAM_INVALID·BUSY다."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "HTMSS core",
+      "wraps": [
+        "htmss",
+        "hook"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "bswm-ecum",
+      "from": "bswm",
+      "to": "ecum",
+      "label": "target 선택",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "ecum-htmss",
+      "from": "ecum",
+      "to": "htmss",
+      "label": "Init · StartTest · Status",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "swc-htmss",
+      "from": "swc",
+      "to": "htmss",
+      "label": "GetTestStatus"
+    },
+    {
+      "id": "cfg-htmss",
+      "from": "cfg",
+      "to": "htmss",
+      "label": "test set",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "htmss-wrap",
+      "from": "htmss",
+      "to": "wrap",
+      "label": "configure · trigger",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "wrap-mstp",
+      "from": "wrap",
+      "to": "mstp",
+      "label": "vendor API",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "htmss-mcu",
+      "from": "htmss",
+      "to": "mcu",
+      "label": "reset reason",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "htmss-det",
+      "from": "htmss",
+      "to": "det",
+      "label": "ReportError",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "htmss-hook",
+      "from": "htmss",
+      "to": "hook",
+      "label": "NOK → EcuM",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "역할 경계",
+      "items": [
+        "MSTP — 실제 MCU BIST/진단 테스트를 구현·실행한다",
+        "HTMSS — 테스트 설정, 실행 trigger, 결과 수집·중계, 상태 관리를 담당한다",
+        "EcuM — 호출 시점/순서를 결정하고 실패 시 error hook을 호출한다",
+        "Application SWC — 결과를 평가하고 safe state·degradation·NVM/DEM 처리를 결정한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "상태 · API",
+      "items": [
+        "모듈 상태 — HTMSS_UNINIT → INIT → BUSY → IDLE",
+        "TestGroup — HTMSS_STARTUP · HTMSS_SHUTDOWN · HTMSS_STARTUP_SHUTDOWN",
+        "TestStatus — HTMSS_STATUS_OK · NOK · INVALID · UNINIT",
+        "API — HTMSS_Init · HTMSS_StartTest · HTMSS_GetTestStatus · HTMSS_GetVersionInfo"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Startup vs Shutdown",
+      "items": [
+        "Startup test — 같은 startup phase에서 trigger하고 즉시 결과를 수집한다",
+        "Shutdown test — reset을 전제로 하는 경우가 많고, 다음 startup에서 MCU_HWTEST_RESET을 확인해 결과를 수집한다",
+        "결과는 reset 후에도 접근 가능한 메모리/레지스터에 유지되어야 한다",
+        "NOK이면 EcuM이 Startup/ShutdownTestErrorHook을 호출한다 — HTMSS가 직접 reset하지 않는다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, HTMSS SWS 4.4.0",
+        "SWS 10.1 설정 컨테이너는 예시이며 실제 TestSignature/resource 파라미터는 integrator가 정의한다",
+        "MSTP wrapper는 반도체 벤더 구현이므로 함수 이름과 비동기 처리 방식이 다를 수 있다",
+        "NVM/DEM 보고와 reset loop 방지 정책은 HTMSS 범위 밖이다"
+      ]
+    }
+  ]
+}

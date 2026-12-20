@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d4499031-b8fe-4860-a341-71b6b207ac67",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\bswm-internal\\candidate.workflow.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\bswm-internal\\bswm-internal-workflow.html",
+  "specification": {
+    "sha256": "dbb8bb601351d314112b6b0094aaac9e7951c4b5a859c9c2d983a1da7419faa4",
+    "bytes": 6455
+  },
+  "artifact": {
+    "sha256": "1279369fff3fd9bb039954c6893d3d27cd7b9373fa3fc23db6c3112b3471d4a9",
+    "bytes": 946682
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "BswM ↔ WdgM 상호작용",
+    "locale": "ko",
+    "output": ".archify/diagrams-bswm-wdgm-20261204-233500/bswm-wdgm-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": { "label": "SWC (Application)" },
+        "backend": { "label": "BSW 서비스" },
+        "messagebus": { "label": "WdgIf · Wdg 드라이버" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "swc",
+      "type": "frontend",
+      "label": "Supervised SWC",
+      "sublabel": "partition / OS-Application",
+      "explanation": "WdgM이 alive supervision으로 감시하는 SWC 또는 CDD. 주기적으로 checkpoint를 보고한다."
+    },
+    {
+      "id": "wdgm",
+      "type": "backend",
+      "label": "WdgM",
+      "sublabel": "alive supervision",
+      "tag": "local status",
+      "emphasis": true,
+      "explanation": "Supervised Entity의 checkpoint를 평가해 Local Supervision Status를 관리한다. FAILED가 되면 구성에 따라 파티션 재시작을 BswM에 요청한다."
+    },
+    {
+      "id": "bswm",
+      "type": "backend",
+      "label": "BswM",
+      "sublabel": "rule evaluation + reaction",
+      "tag": "partition당 1개",
+      "emphasis": true,
+      "explanation": "BswM_WdgM_RequestPartitionReset() 요청을 모드 요청 포트로 받아 rule을 평가하고, 구성된 action list로 파티션 재시작·shutdown 등의 반응을 실행한다."
+    },
+    {
+      "id": "restart",
+      "type": "backend",
+      "label": "Restart Task",
+      "sublabel": "OS / RTE partition restart",
+      "explanation": "파티션 재시작을 수행하는 OS/RTE 측 task. BswM 파티션이 재시작되면 BswM_BswMPartitionRestarted()로 BswM에 알린다."
+    },
+    {
+      "id": "ecum",
+      "type": "backend",
+      "label": "EcuM",
+      "sublabel": "shutdown target",
+      "explanation": "BswM이 파티션 재시작 대신 ECU reset/shutdown을 선택하는 구성에서 shutdown target을 적용한다."
+    },
+    {
+      "id": "dem",
+      "type": "backend",
+      "label": "Dem",
+      "sublabel": "supervision event",
+      "explanation": "WdgM이 supervision failure를 Dem 이벤트로 보고할 수 있다. BswM rule이 이 상태를 함께 사용할 수도 있다."
+    },
+    {
+      "id": "wdgif",
+      "type": "messagebus",
+      "label": "WdgIf / Wdg Driver",
+      "sublabel": "trigger condition",
+      "explanation": "WdgM이 설정한 trigger condition을 하드웨어 watchdog에 적용한다. 파티션 재시작과 별개로 하드웨어 watchdog reset 경로가 존재한다."
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Non-trusted partition", "wraps": ["swc"] },
+    { "kind": "region", "label": "BSW Services", "wraps": ["wdgm", "bswm", "dem"] }
+  ],
+  "connections": [
+    {
+      "id": "swc-checkpoint",
+      "from": "swc",
+      "to": "wdgm",
+      "label": "[API] WdgM_CheckpointReached()"
+    },
+    {
+      "id": "wdgm-request",
+      "from": "wdgm",
+      "to": "bswm",
+      "label": "[REQ] BswM_WdgM_RequestPartitionReset()",
+      "variant": "emphasis"
+    },
+    {
+      "id": "bswm-restart",
+      "from": "bswm",
+      "to": "restart",
+      "label": "[SW] partition restart action",
+      "variant": "dashed"
+    },
+    {
+      "id": "restart-indication",
+      "from": "restart",
+      "to": "bswm",
+      "label": "[IND] BswM_BswMPartitionRestarted()",
+      "variant": "dashed"
+    },
+    {
+      "id": "bswm-shutdown",
+      "from": "bswm",
+      "to": "ecum",
+      "label": "[REQ] EcuM_SelectShutdownTarget()",
+      "variant": "dashed"
+    },
+    {
+      "id": "wdgm-dem",
+      "from": "wdgm",
+      "to": "dem",
+      "label": "[API] Dem_SetEventStatus()",
+      "variant": "dashed"
+    },
+    {
+      "id": "wdgm-wdgif",
+      "from": "wdgm",
+      "to": "wdgif",
+      "label": "[API] WdgIf_SetTriggerCondition()"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "WdgM → BswM (유일한 표준 인터페이스)",
+      "items": [
+        "BswM_WdgM_RequestPartitionReset(Application) — WdgM이 파티션 재시작/종료를 요청",
+        "WdgM은 Local Supervision Status = FAILED이고 WdgMEcucPartitionRef가 구성된 경우 호출한다 (SWS_WdgM_00225)",
+        "BswM에서는 BswMWdgMRequestPartitionReset 모드 요청 포트로 수신하며 BswMWdgMRequestPartitionResetRef가 대상 파티션을 지정한다",
+        "BswMWdgMEnabled = true가 필요하다 (기본값 false)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "BswM의 반응",
+      "items": [
+        "BswM은 요청을 받으면 관련 rule을 평가하고 TRUE인 규칙의 action list를 실행한다",
+        "WdgM으로 되돌려 주는 표준 BswM action은 없다 — 반응은 전적으로 구성에 달려 있다",
+        "반응 예: 파티션 재시작 callout, EcuM_SelectShutdownTarget(RESET), Rte_Switch/모드 통지",
+        "BswM 파티션이 재시작된 경우 Restart Task가 BswM_BswMPartitionRestarted()로 재시작 사실을 알린다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "주변 경로",
+      "items": [
+        "WdgM은 supervision failure를 Dem_SetEventStatus()로 보고할 수 있다",
+        "WdgM은 WdgIf_SetTriggerCondition()으로 하드웨어 watchdog을 서비스한다",
+        "하드웨어 watchdog reset은 파티션 재시작과 별개의 ECU 전역 경로다",
+        "Supervised Entity는 WdgM_CheckpointReached()로 alive indication을 보고한다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, WdgM SWS 4.4.0",
+        "WdgM → BswM 인터페이스는 WdgM의 optional interface다",
+        "비신뢰(non-trusted) 파티션 시나리오를 전제로 한다",
+        "파티션 매핑과 action list 구성, 재시작 방식은 ECU Extract/OS 구성에 따라 달라진다"
+      ]
+    }
+  ]
+}

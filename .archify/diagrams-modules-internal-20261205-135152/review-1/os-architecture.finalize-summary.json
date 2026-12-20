@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\os-architecture.json",
+    "sha256": "43de6af6b66a649c30384b2bc94f962200eabf9f8a374ab3100b9442ab421d16",
+    "bytes": 8009
+  },
+  "artifact": {
+    "path": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\os-architecture.html",
+    "sha256": "d4b095ff4ca74e459b44445964dedf8aaea1d20e301a3b59ec3459c547d716d2",
+    "bytes": 952952
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\review-1\\os-architecture.finalize.json",
+    "summaryReceipt": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\review-1\\os-architecture.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\review-1\\os-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3893,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "BswM ↔ EcuM 모드 상호작용",
+    "locale": "ko",
+    "output": ".archify/diagrams-bswm-ecum-20261204-230302/bswm-ecum-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": { "label": "SWC (Application)" },
+        "backend": { "label": "BSW 서비스" },
+        "messagebus": { "label": "RTE · 통신 스택" },
+        "database": { "label": "NvM (비휘발성)" },
+        "external": { "label": "MCAL · 하드웨어" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "swc",
+      "type": "frontend",
+      "label": "App SWC",
+      "sublabel": "mode user",
+      "explanation": "EcuM/BswM이 결정한 ECU 모드를 RTE를 통해 통지받는 애플리케이션 컴포넌트."
+    },
+    {
+      "id": "rte",
+      "type": "messagebus",
+      "label": "RTE",
+      "sublabel": "mode ports + BswM task",
+      "explanation": "BswM의 Rte_Start/Rte_Stop과 모드 스위치를 SWC에 전달한다. BswM_MainFunction의 실행 컨텍스트이기도 하다."
+    },
+    {
+      "id": "bswm",
+      "type": "backend",
+      "label": "BswM",
+      "sublabel": "Mode Arbitration + Mode Control",
+      "tag": "partition당 1개",
+      "emphasis": true,
+      "explanation": "EcuM이 표시한 ECU 상태를 BswMModeCondition/Rule로 평가하고, TRUE인 규칙의 Action List로 EcuM과 주변 BSW를 제어한다."
+    },
+    {
+      "id": "ecum",
+      "type": "backend",
+      "label": "EcuM",
+      "sublabel": "ECU State Manager",
+      "tag": "Flex / Fixed",
+      "emphasis": true,
+      "explanation": "ECU 상태 머신과 wakeup 검증, shutdown target 적용을 담당한다. 상태 변화와 wakeup source 상태를 BswM에 통지한다."
+    },
+    {
+      "id": "comm",
+      "type": "backend",
+      "label": "ComM",
+      "sublabel": "channel state machine",
+      "explanation": "EcuM-Flex 구성에서 BswM이 ComM_CommunicationAllowed()로 통신 허용 여부를 알려 준다. EcuM은 wakeup을 ComM에 통지한다."
+    },
+    {
+      "id": "nvm",
+      "type": "database",
+      "label": "NvM",
+      "sublabel": "multi-block job",
+      "explanation": "NvM_WriteAll 같은 multi-block job의 완료 상태를 BswM_NvM_CurrentJobMode()로 BswM에 통지한다. BswM은 이 표시를 shutdown rule의 조건으로 사용할 수 있다."
+    },
+    {
+      "id": "mcu",
+      "type": "external",
+      "label": "Mcu / EcuM Driver",
+      "sublabel": "sleep · reset",
+      "explanation": "EcuM이 선택된 shutdown target(SLEEP/OFF/RESET)에 따라 드라이버를 통해 ECU를 실제로 전환하는 하위 계층."
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Application (SWC)", "wraps": ["swc"] },
+    { "kind": "region", "label": "BSW Services — Mode Management", "wraps": ["bswm", "ecum"] }
+  ],
+  "connections": [
+    {
+      "id": "ecum-state",
+      "from": "ecum",
+      "to": "bswm",
+      "label": "[IND] CurrentState / CurrentWakeup",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ecum-run-protocol",
+      "from": "ecum",
+      "to": "bswm",
+      "label": "[IND] RequestedState (RUN)",
+      "variant": "dashed"
+    },
+    {
+      "id": "bswm-shutdown",
+      "from": "bswm",
+      "to": "ecum",
+      "label": "[API] SelectShutdownTarget / GoDownHaltPoll",
+      "variant": "emphasis"
+    },
+    {
+      "id": "bswm-state-control",
+      "from": "bswm",
+      "to": "ecum",
+      "label": "[API] SetState / DriverInitList",
+      "variant": "dashed"
+    },
+    {
+      "id": "bswm-rte",
+      "from": "bswm",
+      "to": "rte",
+      "label": "[SW] Rte_Start / Rte_Stop"
+    },
+    {
+      "id": "rte-swc",
+      "from": "rte",
+      "to": "swc",
+      "label": "[SW] Rte_Switch(ECU mode)"
+    },
+    {
+      "id": "bswm-allow-com",
+      "from": "bswm",
+      "to": "comm",
+      "label": "[API] ComM_CommunicationAllowed()"
+    },
+    {
+      "id": "ecum-wakeup-com",
+      "from": "ecum",
+      "to": "comm",
+      "label": "[IND] ComM_EcuM_WakeUpIndication()",
+      "variant": "dashed"
+    },
+    {
+      "id": "bswm-nvm-write",
+      "from": "bswm",
+      "to": "nvm",
+      "label": "[API] NvM_WriteAll() · callout",
+      "variant": "dashed"
+    },
+    {
+      "id": "nvm-job",
+      "from": "nvm",
+      "to": "bswm",
+      "label": "[IND] BswM_NvM_CurrentJobMode()"
+    },
+    {
+      "id": "ecum-mcu",
+      "from": "ecum",
+      "to": "mcu",
+      "label": "[SW] sleep / reset"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "EcuM → BswM (모드 표시)",
+      "items": [
+        "BswM_EcuM_CurrentState(CurrentState) — ECU operation mode 통지 (STARTUP/APP_RUN/APP_POST_RUN/SLEEP 등)",
+        "BswM_EcuM_CurrentWakeup(source, state) — wakeup source 상태 통지",
+        "BswM_EcuM_RequestedState(State, CurrentStatus) — RUN Request Protocol 결과 (EcuM-Flex)",
+        "세 콜백 모두 BswMModeRequestPort로 취급되어 rule 평가의 입력이 된다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "BswM → EcuM (Action List)",
+      "items": [
+        "BswMEcuMSelectShutdownTarget → EcuM_SelectShutdownTarget(target: SLEEP | OFF | RESET)",
+        "BswMEcuMGoDownHaltPoll → EcuM_GoDownHaltPoll(user)",
+        "BswMEcuMStateSwitch → EcuM_SetState(state)",
+        "BswMEcuMDriverInitListBswM → EcuM_AL_DriverInitBswM_<x>() (EcuM-Flex driver init list)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "주변 모듈과의 연결",
+      "items": [
+        "BswMRteStart / BswMRteStop → Rte_Start / Rte_Stop, BswMRteSwitch → Rte_Switch",
+        "EcuM-Flex: BswM이 ComM_CommunicationAllowed()로 통신 허용을 제어",
+        "NvM_WriteAll()은 표준 BswM action이 아니라 BswMUserCallout으로 호출하는 구성 예",
+        "BswM_NvM_CurrentJobMode()로 multi-block job 완료를 기다린 뒤 shutdown target을 선택할 수 있다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, EcuM-Flex",
+        "EcuM Fixed 구성에서는 state/wakeup 흐름과 API 사용이 다르다",
+        "RUN Request Protocol 사용 여부, driver init list, Rte_Start 호출 주체는 통합 구성에 따라 다르다",
+        "GoDownHaltPoll 대신 상위 user가 EcuM_GoDown()을 호출하는 구성도 있다",
+        "shutdown target별로 BswMEcuMSleepModeRef / BswMEcuMResetModeRef 구성이 필요하다"
+      ]
+    }
+  ]
+}

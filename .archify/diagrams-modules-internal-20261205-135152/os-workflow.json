@@ -1,0 +1,271 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "OS Task 활성화 · 스케줄링",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/os-workflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "OS 커널 처리"
+        },
+        "security": {
+          "label": "대기 · 오류"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "caller",
+      "label": "호출 문맥"
+    },
+    {
+      "id": "kernel",
+      "label": "OS 커널"
+    },
+    {
+      "id": "task",
+      "label": "Task 실행"
+    },
+    {
+      "id": "exception",
+      "label": "대기 · 오류",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "request",
+      "label": "요청 · 수락",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "dispatch",
+      "label": "READY · Dispatch",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "finish",
+      "label": "종료 · 복귀",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ],
+  "mainPath": [
+    "activate",
+    "admit",
+    "ready",
+    "dispatch",
+    "running",
+    "done"
+  ],
+  "nodes": [
+    {
+      "id": "activate",
+      "lane": "caller",
+      "col": 0,
+      "type": "backend",
+      "icon": "start",
+      "label": "ActivateTask()",
+      "sublabel": "TaskID",
+      "width": 160
+    },
+    {
+      "id": "admit",
+      "lane": "kernel",
+      "col": 1,
+      "type": "backend",
+      "icon": "decision",
+      "label": "Activation 수락?",
+      "sublabel": "count · priority",
+      "width": 170
+    },
+    {
+      "id": "ready",
+      "lane": "kernel",
+      "col": 2,
+      "type": "backend",
+      "icon": "waiting",
+      "label": "READY Queue",
+      "sublabel": "priority 순 정렬",
+      "width": 160
+    },
+    {
+      "id": "dispatch",
+      "lane": "kernel",
+      "col": 3,
+      "type": "backend",
+      "icon": "active",
+      "label": "Dispatcher",
+      "sublabel": "최고 우선순위 선택",
+      "width": 160,
+      "emphasis": true
+    },
+    {
+      "id": "running",
+      "lane": "task",
+      "col": 4,
+      "type": "backend",
+      "icon": "success",
+      "label": "RUNNING",
+      "sublabel": "CPU 점유",
+      "width": 150,
+      "emphasis": true
+    },
+    {
+      "id": "done",
+      "lane": "task",
+      "col": 5,
+      "type": "backend",
+      "icon": "stop",
+      "label": "TerminateTask()",
+      "sublabel": "SUSPENDED 복귀",
+      "width": 160
+    },
+    {
+      "id": "limit",
+      "lane": "exception",
+      "col": 1,
+      "type": "security",
+      "icon": "failure",
+      "label": "E_OS_LIMIT",
+      "sublabel": "activation 한계",
+      "width": 150
+    },
+    {
+      "id": "wait",
+      "lane": "exception",
+      "col": 4,
+      "type": "security",
+      "icon": "waiting",
+      "label": "WaitEvent()",
+      "sublabel": "Extended Task",
+      "width": 150
+    },
+    {
+      "id": "blocked",
+      "lane": "exception",
+      "col": 5,
+      "type": "security",
+      "icon": "waiting",
+      "label": "WAITING",
+      "sublabel": "SetEvent → READY",
+      "width": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "activate-admit",
+      "from": "activate",
+      "to": "admit",
+      "variant": "default"
+    },
+    {
+      "id": "admit-ready",
+      "from": "admit",
+      "to": "ready",
+      "label": "허용",
+      "variant": "emphasis"
+    },
+    {
+      "id": "admit-limit",
+      "from": "admit",
+      "to": "limit",
+      "label": "초과",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "ready-dispatch",
+      "from": "ready",
+      "to": "dispatch",
+      "variant": "default"
+    },
+    {
+      "id": "dispatch-running",
+      "from": "dispatch",
+      "to": "running",
+      "label": "context switch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "running-done",
+      "from": "running",
+      "to": "done",
+      "label": "정상 종료",
+      "variant": "emphasis"
+    },
+    {
+      "id": "running-wait",
+      "from": "running",
+      "to": "wait",
+      "label": "WaitEvent",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "wait-blocked",
+      "from": "wait",
+      "to": "blocked",
+      "label": "block",
+      "variant": "default"
+    },
+    {
+      "id": "blocked-ready",
+      "from": "blocked",
+      "to": "ready",
+      "label": "SetEvent",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "실행 순서",
+      "items": [
+        "ActivateTask는 Task를 SUSPENDED에서 READY로 옮기고 activation count를 증가시킨다",
+        "Dispatcher는 READY Queue에서 최고 우선순위 Task를 선택해 context switch한다",
+        "TerminateTask는 Task를 SUSPENDED로 되돌리고 스케줄러가 다음 READY Task를 고른다",
+        "ChainTask는 현재 Task를 종료하면서 다음 Task를 activate한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "대기 · 선점",
+      "items": [
+        "WaitEvent는 Extended Task만 사용할 수 있고, 해당 Task는 WAITING으로 간다",
+        "SetEvent는 WAITING Task를 READY로 되돌린다 — event mask와 access right가 필요하다",
+        "더 높은 우선순위 Task가 READY가 되면 즉시 선점한다. 같은 우선순위는 FIFO다",
+        "Schedule()은 cooperative reschedule point이고, non-preemptive Task는 같은 코어에서 선점되지 않는다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "중요한 경계",
+      "items": [
+        "Activation 수락 여부는 Task의 max activation count와 현재 count로 결정된다",
+        "Category 1 ISR은 OS 스케줄러를 거치지 않으므로 이 흐름에 포함되지 않는다",
+        "Resource 획득 중에는 priority ceiling에 따라 유효 우선순위가 올라간다",
+        "Task가 block되지 않는 Basic Task는 WaitEvent 경로를 사용할 수 없다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, OS SWS 4.4.0",
+        "autostart·activation count·priority는 OsTask 설정에 고정된다",
+        "실제 dispatch 시점과 register context 저장 방식은 OS 구현에 따라 다르다",
+        "multi-core에서는 코어별 스케줄러가 독립적으로 동작한다"
+      ]
+    }
+  ]
+}

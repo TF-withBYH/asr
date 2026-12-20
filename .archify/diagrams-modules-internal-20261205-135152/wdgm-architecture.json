@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "WdgM 내부 구조",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/wdgm-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "감시 대상 (SE)"
+        },
+        "backend": {
+          "label": "WdgM 처리 · 감시"
+        },
+        "database": {
+          "label": "상태 저장"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "se",
+      "type": "frontend",
+      "label": "Supervised Entities",
+      "sublabel": "SWC · BSW · CDD",
+      "tag": "checkpoint 보고",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        190,
+        64
+      ],
+      "explanation": "WdgM이 감시하는 실행 단위. 코드의 checkpoint에서 WdgM_CheckpointReached()를 호출한다."
+    },
+    {
+      "id": "cp",
+      "type": "backend",
+      "label": "Checkpoint 처리",
+      "sublabel": "WdgM_CheckpointReached",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        200,
+        70
+      ],
+      "explanation": "checkpoint 도달을 받아 Alive counter, Deadline timestamp, Logical transition을 갱신한다."
+    },
+    {
+      "id": "deadline",
+      "type": "backend",
+      "label": "Deadline 감시",
+      "sublabel": "start → end 시간",
+      "pos": [
+        320,
+        60
+      ],
+      "size": [
+        190,
+        60
+      ],
+      "explanation": "start/stop checkpoint 사이의 경과 시간이 DeadlineMin/Max 범위인지 평가한다."
+    },
+    {
+      "id": "logical",
+      "type": "backend",
+      "label": "Logical 감시",
+      "sublabel": "CP 순서 graph",
+      "pos": [
+        320,
+        160
+      ],
+      "size": [
+        190,
+        60
+      ],
+      "explanation": "checkpoint 도달 순서가 internal/external graph의 transition과 일치하는지 평가한다."
+    },
+    {
+      "id": "alive",
+      "type": "backend",
+      "label": "Alive 감시",
+      "sublabel": "EAI ± margin",
+      "pos": [
+        320,
+        260
+      ],
+      "size": [
+        190,
+        60
+      ],
+      "explanation": "reference cycle 안의 checkpoint 도달 횟수가 기대 범위에 있는지 MainFunction에서 평가한다."
+    },
+    {
+      "id": "status",
+      "type": "database",
+      "label": "Local / Global Status",
+      "sublabel": "OK · FAILED · EXPIRED · STOPPED",
+      "emphasis": true,
+      "pos": [
+        620,
+        160
+      ],
+      "size": [
+        220,
+        76
+      ],
+      "explanation": "SE별 Local Status와 ECU 전체 Global Status를 계산해 유지한다."
+    },
+    {
+      "id": "trigger",
+      "type": "backend",
+      "label": "Watchdog Trigger",
+      "sublabel": "WdgIf_SetTriggerCondition",
+      "pos": [
+        620,
+        320
+      ],
+      "size": [
+        220,
+        64
+      ],
+      "explanation": "현재 mode와 status에 맞는 trigger condition을 WdgIf를 통해 하드웨어 watchdog에 설정한다."
+    },
+    {
+      "id": "main",
+      "type": "backend",
+      "label": "WdgM_MainFunction",
+      "sublabel": "reference cycle 검사",
+      "pos": [
+        40,
+        330
+      ],
+      "size": [
+        190,
+        64
+      ],
+      "explanation": "주기적으로 Alive supervision을 평가하고 trigger condition을 갱신한다."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "WdgM",
+      "wraps": [
+        "se",
+        "cp",
+        "deadline",
+        "logical",
+        "alive",
+        "status",
+        "trigger",
+        "main"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "se-cp",
+      "from": "se",
+      "to": "cp",
+      "label": "checkpoint"
+    },
+    {
+      "id": "cp-deadline",
+      "from": "cp",
+      "to": "deadline",
+      "label": "timestamp",
+      "variant": "dashed"
+    },
+    {
+      "id": "cp-logical",
+      "from": "cp",
+      "to": "logical",
+      "label": "transition",
+      "variant": "dashed"
+    },
+    {
+      "id": "cp-alive",
+      "from": "cp",
+      "to": "alive",
+      "label": "counter",
+      "variant": "dashed"
+    },
+    {
+      "id": "deadline-status",
+      "from": "deadline",
+      "to": "status",
+      "label": "EXPIRED"
+    },
+    {
+      "id": "logical-status",
+      "from": "logical",
+      "to": "status",
+      "label": "상태"
+    },
+    {
+      "id": "alive-status",
+      "from": "alive",
+      "to": "status",
+      "label": "FAILED"
+    },
+    {
+      "id": "main-alive",
+      "from": "main",
+      "to": "alive",
+      "label": "alive 검사"
+    },
+    {
+      "id": "status-trigger",
+      "from": "status",
+      "to": "trigger",
+      "label": "STOPPED → 0"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "감시 3종",
+      "items": [
+        "Alive — reference cycle 안의 checkpoint 도달 횟수 (EAI ± margin)",
+        "Deadline — start CP에서 end CP까지의 경과 시간",
+        "Logical — checkpoint 도달 순서가 허용된 graph와 일치하는지",
+        "Alive는 MainFunction에서, Deadline/Logical은 CheckpointReached에서 계산한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "상태 전이",
+      "items": [
+        "Local: OK → FAILED(alive tolerance) → EXPIRED → (tolerance 초과) STOPPED",
+        "Global: OK / FAILED / EXPIRED / STOPPED / DEACTIVATED",
+        "FAILED는 회복 가능하지만 EXPIRED는 deadline/logical 실패 또는 tolerance 초과다",
+        "STOPPED는 trigger condition을 0으로 만들어 watchdog reset을 유도한다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "반응 경로",
+      "items": [
+        "WdgIf_SetTriggerCondition으로 하드웨어 watchdog trigger 조건 설정",
+        "global STOPPED + 설정 시 Mcu_PerformReset() 또는 Dem 보고",
+        "local FAILED + partition ref 시 BswM_WdgM_RequestPartitionReset()",
+        "WdgM_DeInit()은 SLEEP 진입 시 shutdown용 trigger 조건으로 전환한다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, WdgM SWS 4.4.0",
+        "internal graph는 mode-independent, external graph는 mode-dependent",
+        "WdgM_MainFunction task는 SE task와 분리하는 것이 권장된다",
+        "SE ID/checkpoint ID와 mode 구성은 ECU Extract에 따라 다르다"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "063b7bf3-7d0b-42d7-99f0-aad8b570ae81",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\os-workflow.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\os-workflow.html",
+  "specification": {
+    "sha256": "d16304f05603e810e33dc821d9e552d7a7009f128e5a47123c2f21f1637449ed",
+    "bytes": 6538
+  },
+  "artifact": {
+    "sha256": "717dcef54ce4a3dc90c1ce9d600f257ab92a356d268bbc1710858cdbef59f130",
+    "bytes": 948804
+  }
+}

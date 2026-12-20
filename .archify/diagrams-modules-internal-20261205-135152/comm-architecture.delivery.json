@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "96bb0e59-0c0d-4fa4-a868-55257f3537dd",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\comm-architecture.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\comm-architecture.html",
+  "specification": {
+    "sha256": "fa6366994152ff5e0bb24675517565ddbf87b6696b646d6aece5ee24119aa9f6",
+    "bytes": 6357
+  },
+  "artifact": {
+    "sha256": "bec27b759a46cd24b9714bd76f546212fe5eae9d0678c6bf60ab4e2bde79caa6",
+    "bytes": 948744
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "806c21be-5dce-4cbe-82e4-26a3468cac18",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\hwtestmanager-workflow.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\hwtestmanager-workflow.html",
+  "specification": {
+    "sha256": "3935ac31fdfa6a3e87c7309a233cc94ac6afb9e18902d7d8131d3d8c1fe04efc",
+    "bytes": 6536
+  },
+  "artifact": {
+    "sha256": "0839639373fc8873f7361be1a7513b9a11e7b756d202c11b6c53560de0bb1d08",
+    "bytes": 949777
+  }
+}

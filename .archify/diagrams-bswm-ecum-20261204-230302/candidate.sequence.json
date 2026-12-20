@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "EcuM 상태 핸드셰이크: STARTUP → RUN → POST_RUN → SLEEP",
+    "locale": "ko",
+    "output": ".archify/diagrams-bswm-ecum-20261204-230302/bswm-ecum-sequence.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "ecum", "type": "backend", "label": "EcuM", "sublabel": "state manager", "emphasis": true },
+    { "id": "bswm", "type": "backend", "label": "BswM", "sublabel": "rules + actions", "emphasis": true },
+    { "id": "rte", "type": "messagebus", "label": "RTE", "sublabel": "mode ports" },
+    { "id": "comm", "type": "backend", "label": "ComM", "sublabel": "communication" },
+    { "id": "swc", "type": "frontend", "label": "App SWC", "sublabel": "mode user" }
+  ],
+  "segments": [
+    { "from": 150, "to": 300, "label": "STARTUP" },
+    { "from": 310, "to": 440, "label": "RUN" },
+    { "from": 450, "to": 610, "label": "POST_RUN" },
+    { "from": 620, "to": 700, "label": "SLEEP" }
+  ],
+  "messages": [
+    {
+      "id": "startup-state",
+      "from": "ecum",
+      "to": "bswm",
+      "y": 160,
+      "label": "[IND] BswM_EcuM_CurrentState(STARTUP)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "wakeup-state",
+      "from": "ecum",
+      "to": "bswm",
+      "y": 212,
+      "label": "[IND] BswM_EcuM_CurrentWakeup(src, VALIDATED)",
+      "variant": "default"
+    },
+    {
+      "id": "driver-init",
+      "from": "bswm",
+      "to": "ecum",
+      "y": 250,
+      "label": "[API] EcuM_AL_DriverInitBswM_x()",
+      "variant": "default"
+    },
+    {
+      "id": "run-state",
+      "from": "ecum",
+      "to": "bswm",
+      "y": 290,
+      "label": "[IND] BswM_EcuM_CurrentState(APP_RUN)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "rte-start",
+      "from": "bswm",
+      "to": "rte",
+      "y": 330,
+      "label": "[API] Rte_Start()",
+      "variant": "default"
+    },
+    {
+      "id": "allow-com",
+      "from": "bswm",
+      "to": "comm",
+      "y": 360,
+      "label": "[API] ComM_CommunicationAllowed(TRUE)",
+      "variant": "default"
+    },
+    {
+      "id": "ecu-mode-switch",
+      "from": "bswm",
+      "to": "rte",
+      "y": 390,
+      "label": "[SW] Rte_Switch(ECU mode)",
+      "variant": "default"
+    },
+    {
+      "id": "swc-mode-switch",
+      "from": "rte",
+      "to": "swc",
+      "y": 420,
+      "label": "[SW] mode switch",
+      "variant": "default"
+    },
+    {
+      "id": "post-run-state",
+      "from": "ecum",
+      "to": "bswm",
+      "y": 470,
+      "label": "[IND] BswM_EcuM_CurrentState(APP_POST_RUN)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "no-com",
+      "from": "bswm",
+      "to": "comm",
+      "y": 510,
+      "label": "[REQ] ComM_RequestComMode(User, NO)",
+      "variant": "default"
+    },
+    {
+      "id": "shutdown-target",
+      "from": "bswm",
+      "to": "ecum",
+      "y": 590,
+      "label": "[API] EcuM_SelectShutdownTarget(SLEEP)",
+      "variant": "default"
+    },
+    {
+      "id": "go-down",
+      "from": "bswm",
+      "to": "ecum",
+      "y": 630,
+      "label": "[API] EcuM_GoDownHaltPoll(User)",
+      "variant": "emphasis",
+      "note": "target(SLEEP)으로 전환"
+    }
+  ],
+  "activations": [
+    { "participant": "ecum", "from": 155, "to": 296, "type": "backend" },
+    { "participant": "bswm", "from": 160, "to": 662, "type": "backend" },
+    { "participant": "rte", "from": 325, "to": 426, "type": "messagebus" },
+    { "participant": "comm", "from": 355, "to": 516, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "핸드셰이크 요점",
+      "items": [
+        "EcuM은 상태가 바뀔 때마다 BswM_EcuM_CurrentState()로 ECU 모드를 통지한다.",
+        "BswM은 통지된 상태를 BswM_EcuMIndication 모드 요청 포트로 받아 rule을 재평가한다.",
+        "RUN 진입 시 Rte_Start, 통신 허용, 모드 스위치가 action list 순서대로 실행된다.",
+        "POST_RUN에서는 통신 해제와 shutdown target 선택이 일어난다.",
+        "실제 상태 값과 전이는 EcuM 설정(Flex/Fixed)에 따라 달라진다."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "누가 무엇을 결정하나",
+      "items": [
+        "EcuM: ECU 상태 머신, wakeup 검증, 선택된 shutdown target 적용.",
+        "BswM: 상태 조건과 규칙 평가, action list 실행 (RTE, ComM, EcuM, NvM).",
+        "BswM은 shutdown target을 '선택'하고, 실제 전환은 EcuM이 수행한다.",
+        "Driver init list는 EcuM이 제공하고 BswM이 호출한다 (EcuM-Flex)."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, EcuM-Flex, AUTOSAR NM FULL.",
+        "Rte_Start/Rte_Stop 호출 주체와 시점은 통합 구성에 따라 다르다.",
+        "EcuM Fixed에서는 RUN Request Protocol과 driver init list 흐름이 다르다.",
+        "GoDownHaltPoll 대신 상위 user가 EcuM_GoDown()을 호출하는 구성도 있다.",
+        "Dcm/NvM 연동과 action list 순서는 ECU Extract에 따라 달라진다."
+      ]
+    }
+  ]
+}

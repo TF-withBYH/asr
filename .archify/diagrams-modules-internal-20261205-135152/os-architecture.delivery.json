@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ac040e4d-c011-4fef-910d-8cbe9841d120",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\os-architecture.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\os-architecture.html",
+  "specification": {
+    "sha256": "43de6af6b66a649c30384b2bc94f962200eabf9f8a374ab3100b9442ab421d16",
+    "bytes": 8009
+  },
+  "artifact": {
+    "sha256": "d4b095ff4ca74e459b44445964dedf8aaea1d20e301a3b59ec3459c547d716d2",
+    "bytes": 952952
+  }
+}

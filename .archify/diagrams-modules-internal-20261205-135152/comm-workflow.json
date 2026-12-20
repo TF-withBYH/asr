@@ -1,0 +1,234 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ComM 사용자 요청 처리",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/comm-workflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "ComM 처리 단계"
+        },
+        "security": {
+          "label": "거절 · 대기 결과"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "user",
+      "label": "User 요청"
+    },
+    {
+      "id": "channel",
+      "label": "Channel 중재"
+    },
+    {
+      "id": "notify",
+      "label": "통지"
+    },
+    {
+      "id": "exception",
+      "label": "거절 · 대기",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "request",
+      "label": "요청",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "arbitrate",
+      "label": "중재",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "result",
+      "label": "결과",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ],
+  "mainPath": [
+    "req",
+    "map",
+    "limit",
+    "allowed",
+    "full",
+    "notify"
+  ],
+  "nodes": [
+    {
+      "id": "req",
+      "lane": "user",
+      "col": 0,
+      "type": "backend",
+      "icon": "start",
+      "label": "ComM_RequestComMode()",
+      "sublabel": "User, FULL | NO",
+      "width": 160
+    },
+    {
+      "id": "map",
+      "lane": "user",
+      "col": 1,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "User → Channel 매핑",
+      "sublabel": "1 user : N channels",
+      "width": 160
+    },
+    {
+      "id": "limit",
+      "lane": "channel",
+      "col": 2,
+      "type": "backend",
+      "icon": "decision",
+      "label": "제한 상태?",
+      "sublabel": "Inhibition · Limitation",
+      "width": 150
+    },
+    {
+      "id": "allowed",
+      "lane": "channel",
+      "col": 3,
+      "type": "backend",
+      "icon": "decision",
+      "label": "CommunicationAllowed?",
+      "sublabel": "EcuM-Flex 허가",
+      "width": 170
+    },
+    {
+      "id": "full",
+      "lane": "channel",
+      "col": 4,
+      "type": "backend",
+      "icon": "success",
+      "label": "FULL 진입",
+      "sublabel": "BusSM · Nm 요청",
+      "width": 150,
+      "emphasis": true
+    },
+    {
+      "id": "notify",
+      "lane": "notify",
+      "col": 5,
+      "type": "backend",
+      "icon": "success",
+      "label": "BswM · User 통지",
+      "sublabel": "CurrentMode · Rte_Switch",
+      "width": 160
+    },
+    {
+      "id": "pending",
+      "lane": "exception",
+      "col": 4,
+      "type": "security",
+      "icon": "waiting",
+      "label": "REQUEST_PENDING",
+      "sublabel": "허가 대기",
+      "width": 150
+    },
+    {
+      "id": "reject",
+      "lane": "exception",
+      "col": 3,
+      "type": "security",
+      "icon": "failure",
+      "label": "COMM_E_MODE_LIMITATION",
+      "sublabel": "FULL 거절",
+      "width": 170
+    }
+  ],
+  "edges": [
+    {
+      "id": "req-map",
+      "from": "req",
+      "to": "map",
+      "variant": "default"
+    },
+    {
+      "id": "map-limit",
+      "from": "map",
+      "to": "limit",
+      "variant": "default"
+    },
+    {
+      "id": "limited",
+      "from": "limit",
+      "to": "reject",
+      "label": "제한됨",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "not-limited",
+      "from": "limit",
+      "to": "allowed",
+      "label": "가능",
+      "variant": "emphasis"
+    },
+    {
+      "id": "not-allowed",
+      "from": "allowed",
+      "to": "pending",
+      "label": "미허가",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "granted",
+      "from": "allowed",
+      "to": "full",
+      "label": "허가됨",
+      "variant": "emphasis"
+    },
+    {
+      "id": "full-notify",
+      "from": "full",
+      "to": "notify",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "처리 순서",
+      "items": [
+        "User 요청을 channel로 매핑한다 (한 user가 여러 channel에 걸칠 수 있다).",
+        "제한 상태면 FULL을 거절하고 COMM_E_MODE_LIMITATION을 반환한다.",
+        "CommunicationAllowed가 FALSE면 REQUEST_PENDING으로 대기한다.",
+        "허가되면 BusSM/Nm에 요청하고 FULL로 전이한 뒤 BswM/User에 통지한다."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "주의할 동작",
+      "items": [
+        "제한/inhibition은 요청을 버리지 않고 보관했다가 해제 시 반영한다.",
+        "Dcm active diagnostic은 inhibition을 일시 무효화한다.",
+        "SILENT는 user 요청으로 진입할 수 없다.",
+        "Nm variant에 따라 Nm 요청/통지와 SILENT 경로가 달라진다."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, ComM SWS 4.4.0.",
+        "실제 전이는 ComM_MainFunction_<Channel>에서도 진행된다.",
+        "PNC 경유 요청은 별도 PNC 상태 머신을 거친다.",
+        "허가 gate 호출자(EcuM/BswM)는 통합 구성에 따라 다르다."
+      ]
+    }
+  ]
+}

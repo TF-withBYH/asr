@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "FULL → SILENT → NO_COMMUNICATION 전환",
+    "locale": "ko",
+    "output": ".archify/diagrams-bswm-comm-20261204-223223/bswm-comm-sequence.html",
+    "viewBox": [
+      1080,
+      696
+    ],
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "participants": [
+    {
+      "id": "swc",
+      "type": "frontend",
+      "label": "App SWC",
+      "sublabel": "mode user"
+    },
+    {
+      "id": "rte",
+      "type": "messagebus",
+      "label": "RTE",
+      "sublabel": "mode ports"
+    },
+    {
+      "id": "bswm",
+      "type": "backend",
+      "label": "BswM",
+      "sublabel": "rules + actions",
+      "emphasis": true
+    },
+    {
+      "id": "comm",
+      "type": "backend",
+      "label": "ComM",
+      "sublabel": "channel SM",
+      "emphasis": true
+    },
+    {
+      "id": "nm",
+      "type": "messagebus",
+      "label": "Nm",
+      "sublabel": "AUTOSAR NM"
+    },
+    {
+      "id": "cansm",
+      "type": "messagebus",
+      "label": "CanSM",
+      "sublabel": "bus mode"
+    },
+    {
+      "id": "canif",
+      "type": "messagebus",
+      "label": "CanIf",
+      "sublabel": "CAN driver"
+    },
+    {
+      "id": "com",
+      "type": "messagebus",
+      "label": "Com",
+      "sublabel": "I-PDU groups"
+    },
+    {
+      "id": "ecum",
+      "type": "backend",
+      "label": "EcuM",
+      "sublabel": "shutdown target"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 300,
+      "label": "FULL_COM_READY_SLEEP"
+    },
+    {
+      "from": 305,
+      "to": 480,
+      "label": "SILENT_COMMUNICATION"
+    },
+    {
+      "from": 485,
+      "to": 650,
+      "label": "NO_COMMUNICATION"
+    }
+  ],
+  "messages": [
+    {
+      "id": "release-full",
+      "from": "swc",
+      "to": "rte",
+      "y": 160,
+      "label": "[REQ] FULL 요청 해제",
+      "variant": "default"
+    },
+    {
+      "id": "no-com-request",
+      "from": "rte",
+      "to": "bswm",
+      "y": 188,
+      "label": "[REQ] NO_COM 요청",
+      "variant": "default"
+    },
+    {
+      "id": "bswm-to-comm",
+      "from": "bswm",
+      "to": "comm",
+      "y": 220,
+      "label": "[REQ] ComM_RequestComMode(User, NO)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "nm-release",
+      "from": "comm",
+      "to": "nm",
+      "y": 255,
+      "label": "[API] Nm_NetworkRelease(Ch)",
+      "variant": "default"
+    },
+    {
+      "id": "nm-prepare-sleep",
+      "from": "nm",
+      "to": "comm",
+      "y": 285,
+      "label": "[IND] ComM_Nm_PrepareBusSleepMode",
+      "variant": "dashed"
+    },
+    {
+      "id": "silent-indication",
+      "from": "comm",
+      "to": "bswm",
+      "y": 320,
+      "label": "[IND] BswM_ComM_CurrentMode(Ch, SILENT)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "bswm-pdu-stop",
+      "from": "bswm",
+      "to": "com",
+      "y": 352,
+      "label": "[API] Com_IpduGroupStop()",
+      "variant": "default"
+    },
+    {
+      "id": "comm-cansm-silent",
+      "from": "comm",
+      "to": "cansm",
+      "y": 380,
+      "label": "[REQ] CanSM_RequestComMode(Ch, SILENT)",
+      "variant": "default"
+    },
+    {
+      "id": "cansm-tx-off",
+      "from": "cansm",
+      "to": "canif",
+      "y": 408,
+      "label": "[SW] TX off / RX on",
+      "variant": "default"
+    },
+    {
+      "id": "comm-rte-silent",
+      "from": "comm",
+      "to": "rte",
+      "y": 436,
+      "label": "[IND] mode switch (SILENT)",
+      "variant": "default"
+    },
+    {
+      "id": "rte-swc-silent",
+      "from": "rte",
+      "to": "swc",
+      "y": 464,
+      "label": "[SW] Rte_Switch(SILENT)",
+      "variant": "default"
+    },
+    {
+      "id": "nm-bus-sleep",
+      "from": "nm",
+      "to": "comm",
+      "y": 495,
+      "label": "[IND] ComM_Nm_BusSleepMode(Ch)",
+      "variant": "dashed"
+    },
+    {
+      "id": "no-indication",
+      "from": "comm",
+      "to": "bswm",
+      "y": 525,
+      "label": "[IND] BswM_ComM_CurrentMode(Ch, NO)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "comm-cansm-no",
+      "from": "comm",
+      "to": "cansm",
+      "y": 555,
+      "label": "[REQ] CanSM_RequestComMode(Ch, NO)",
+      "variant": "default"
+    },
+    {
+      "id": "bswm-ecum-target",
+      "from": "bswm",
+      "to": "ecum",
+      "y": 590,
+      "label": "[REQ] EcuM_SelectShutdownTarget(SLEEP)",
+      "variant": "default"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "bswm",
+      "from": 214,
+      "to": 360,
+      "type": "backend"
+    },
+    {
+      "participant": "comm",
+      "from": 218,
+      "to": 600,
+      "type": "backend"
+    },
+    {
+      "participant": "cansm",
+      "from": 374,
+      "to": 560,
+      "type": "messagebus"
+    },
+    {
+      "participant": "ecum",
+      "from": 584,
+      "to": 626,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "전환의 본질",
+      "items": [
+        "SILENT_COMMUNICATION은 사용자가 요청하는 모드가 아니다. 마지막 FULL 요청 해제 후 Nm 동기화를 위한 중간 상태다.",
+        "ComM_RequestComMode()로 요청 가능한 값은 COMM_FULL_COMMUNICATION과 COMM_NO_COMMUNICATION뿐이다.",
+        "FULL → SILENT는 FULL_COM_READY_SLEEP에서 Nm의 PrepareBusSleep 표시로 진입한다.",
+        "SILENT에서는 송신만 끄고 수신은 유지해 버스 종료를 동기화한다."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "BswM이 관여하는 지점",
+      "items": [
+        "ComM은 main state 변화마다 BswM_ComM_CurrentMode(Network, mode)를 호출한다.",
+        "BswM은 BswMModeCondition/BswMRule을 재평가해 TRUE인 규칙의 Action List를 실행한다.",
+        "Action List 예: Com_IpduGroupStop, Rte_Switch, EcuM_SelectShutdownTarget.",
+        "IMMEDIATE는 호출 컨텍스트에서, DEFERRED는 BswM_MainFunction에서 평가한다."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, CAN 채널, ComMNmVariant = FULL.",
+        "ComM → BswM 통지는 BswMComMIndication이 구성된 경우에만 발생한다.",
+        "Nm variant가 LIGHT/NONE/INTERNAL이면 SILENT를 거치지 않거나 시점이 달라질 수 있다.",
+        "SWC가 ComM_UserRequest로 직접 요청하는 구성에서는 이 경로가 BswM을 거치지 않는다.",
+        "Dcm 알림(Dcm_ComM_SilentComModeEntered 등)은 Dcm 통합 시에만 나타난다."
+      ]
+    }
+  ]
+}

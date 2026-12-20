@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d72d12b6-e54f-4536-95a4-14ebabca7399",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\ecum-workflow.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\ecum-workflow.html",
+  "specification": {
+    "sha256": "78d918635e911403c149e1aaf07864993f50189fbf8418056409dc4d6629fded",
+    "bytes": 5206
+  },
+  "artifact": {
+    "sha256": "11450d6599707a97064bf878af8996d9e2bfc13f8ca58a6cd17194e79904ce83",
+    "bytes": 946227
+  }
+}

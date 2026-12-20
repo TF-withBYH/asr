@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "164eee64-072e-46de-814f-a81f896f2a23",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-wdgm-20261204-233500\\candidate.architecture.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-wdgm-20261204-233500\\bswm-wdgm-architecture.html",
+  "specification": {
+    "sha256": "619560e08ea4221b21430f1d505c79900fc7851b20b82aabc380296f93291739",
+    "bytes": 6087
+  },
+  "artifact": {
+    "sha256": "bf84280ae78c9ec2223934750686766aff397a49db7d862e3b40ba3afa603b23",
+    "bytes": 950148
+  }
+}

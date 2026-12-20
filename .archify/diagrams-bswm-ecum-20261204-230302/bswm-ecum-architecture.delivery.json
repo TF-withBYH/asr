@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6acb0551-17f3-424a-b3ad-6919530dc799",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-ecum-20261204-230302\\candidate.architecture.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-ecum-20261204-230302\\bswm-ecum-architecture.html",
+  "specification": {
+    "sha256": "234da08605ebbb82bb5ca831e549cc86fe2cd1aa41ddfb8734d56ede7d9b1ded",
+    "bytes": 6614
+  },
+  "artifact": {
+    "sha256": "201a3781425eb2da3bbd5d994710242b8fe5986e7cef101e97c8663110b1babe",
+    "bytes": 955998
+  }
+}

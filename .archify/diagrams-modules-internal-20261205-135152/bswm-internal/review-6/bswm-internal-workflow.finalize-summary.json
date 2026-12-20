@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-internal-20261204-233413\\candidate.workflow.json",
+    "sha256": "724d983ac57b574e5f2328b67208d553c8463b2ff7731c3471385b0a62f62af8",
+    "bytes": 6670
+  },
+  "artifact": {
+    "path": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-internal-20261204-233413\\bswm-internal-workflow.html",
+    "sha256": "9e57204d8317c1e249b8f18c9bbbb3de8f6bda932b5f9133be557056239c81fb",
+    "bytes": 947351
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "workflow/explicit-pin-conflict",
+      "severity": "error",
+      "message": "Workflow edge \"store-to-when\" has explicit geometry that violates explicit route-route corridor clearance.",
+      "subject": {
+        "diagramType": "workflow",
+        "edge": "store-to-when",
+        "from": "store",
+        "to": "when"
+      },
+      "evidence": {
+        "invariant": "explicit route-route corridor clearance",
+        "conflictingPins": [
+          {
+            "edge": "store-to-when",
+            "field": "fromSide",
+            "path": "/edges/1/fromSide",
+            "value": "bottom"
+          },
+          {
+            "edge": "store-to-when",
+            "field": "toSide",
+            "path": "/edges/1/toSide",
+            "value": "left"
+          }
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 2,
+        "routeSegments": [
+          {
+            "edge": "next-cycle",
+            "from": [
+              334,
+              246
+            ],
+            "to": [
+              334,
+              426
+            ]
+          },
+          {
+            "edge": "store-to-when",
+            "from": [
+              334,
+              394
+            ],
+            "to": [
+              334,
+              372
+            ]
+          }
+        ],
+        "overlapStart": [
+          334,
+          372
+        ],
+        "overlapEnd": [
+          334,
+          394
+        ],
+        "overlapLengthPx": 22,
+        "minimumClearancePx": 8
+      }
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-internal-20261204-233413\\review-6\\bswm-internal-workflow.finalize.json",
+    "summaryReceipt": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-internal-20261204-233413\\review-6\\bswm-internal-workflow.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T13:35:43.124Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1289,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-internal-20261204-233413\\candidate.workflow.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

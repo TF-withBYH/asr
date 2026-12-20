@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "OS 내부 구조",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/os-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "OS 커널 · 처리"
+        },
+        "database": {
+          "label": "정적 설정 · 객체"
+        },
+        "security": {
+          "label": "보호 · 오류 처리"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "OS Services / API",
+      "sublabel": "Task · Event · Resource · Alarm",
+      "pos": [
+        40,
+        30
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "explanation": "SWC·RTE·BSW가 호출하는 표준 서비스 진입점. 호출 문맥과 파라미터를 검사한 뒤 커널 객체로 전달한다."
+    },
+    {
+      "id": "task",
+      "type": "backend",
+      "label": "Task Manager",
+      "sublabel": "Basic · Extended / 4 states",
+      "pos": [
+        360,
+        30
+      ],
+      "size": [
+        230,
+        64
+      ],
+      "explanation": "ActivateTask·TerminateTask·ChainTask·WaitEvent를 처리한다. Basic Task는 block할 수 없고 Extended Task만 WAITING에 진입한다."
+    },
+    {
+      "id": "sched",
+      "type": "backend",
+      "label": "Scheduler · Dispatcher",
+      "sublabel": "fixed-priority preemptive",
+      "emphasis": true,
+      "pos": [
+        680,
+        50
+      ],
+      "size": [
+        240,
+        88
+      ],
+      "explanation": "READY Task 중 최고 우선순위를 선택해 context switch한다. 같은 우선순위는 activation 순서(FIFO)를 따르고, non-preemptive Task는 같은 코어에서 선점되지 않는다."
+    },
+    {
+      "id": "config",
+      "type": "database",
+      "label": "Static OS Configuration",
+      "sublabel": "OsTask · OsIsr · OsAlarm",
+      "pos": [
+        40,
+        150
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "explanation": "모든 Task·ISR·Counter·Alarm·Schedule Table·OS-Application은 빌드 시 고정된다. 런타임 동적 생성과 동적 메모리 할당은 없다."
+    },
+    {
+      "id": "isr",
+      "type": "backend",
+      "label": "ISR Manager",
+      "sublabel": "Cat1 bypass · Cat2 managed",
+      "pos": [
+        360,
+        150
+      ],
+      "size": [
+        230,
+        64
+      ],
+      "explanation": "Category 1 ISR은 OS를 거치지 않고, Category 2 ISR만 OS가 진입·종료를 관리하며 보호와 타이밍 검사를 적용한다."
+    },
+    {
+      "id": "time",
+      "type": "backend",
+      "label": "Time Services",
+      "sublabel": "Counter · Alarm · Schedule Table",
+      "pos": [
+        40,
+        270
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "explanation": "Counter tick을 기준으로 Alarm 만료 action과 Schedule Table expiry point를 발생시켜 Task activation과 Event setting을 수행한다."
+    },
+    {
+      "id": "multi",
+      "type": "backend",
+      "label": "Multi-Core · IOC",
+      "sublabel": "StartCore · Spinlock · Ioc*",
+      "pos": [
+        360,
+        270
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "explanation": "코어별 스케줄을 독립적으로 운영하고, 코어 간 임계 구역은 Spinlock으로, OS-Application 경계 통신은 IOC로 처리한다."
+    },
+    {
+      "id": "protect",
+      "type": "security",
+      "label": "OS-Application Protection",
+      "sublabel": "Memory · Timing · Service",
+      "pos": [
+        680,
+        250
+      ],
+      "size": [
+        240,
+        76
+      ],
+      "explanation": "OS-Application을 fault containment 단위로 삼아 memory·timing·service 위반을 탐지한다. 위반은 ProtectionHook으로 전달된다."
+    },
+    {
+      "id": "hook",
+      "type": "backend",
+      "label": "Hook / Error Handling",
+      "sublabel": "Startup · Error · Protection",
+      "pos": [
+        360,
+        400
+      ],
+      "size": [
+        230,
+        70
+      ],
+      "explanation": "Startup·Shutdown·Error·PreTask·PostTask·Protection Hook이 커널 전이 지점에서 호출된다. Hook이 없으면 protection error는 ShutdownOS로 이어진다."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "AUTOSAR OS (SC1~SC4 · 정적 설정)",
+      "wraps": [
+        "api",
+        "task",
+        "sched",
+        "config",
+        "isr",
+        "time",
+        "multi",
+        "protect",
+        "hook"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "api-task",
+      "from": "api",
+      "to": "task",
+      "label": "Task 요청",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "config-time",
+      "from": "config",
+      "to": "time",
+      "label": "Counter · Alarm",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "task-sched",
+      "from": "task",
+      "to": "sched",
+      "label": "READY",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "isr-sched",
+      "from": "isr",
+      "to": "sched",
+      "label": "ISR 진입"
+    },
+    {
+      "id": "time-task",
+      "from": "time",
+      "to": "task",
+      "label": "Alarm · Expiry",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "multi-sched",
+      "from": "multi",
+      "to": "sched",
+      "label": "코어 간 스케줄"
+    },
+    {
+      "id": "multi-protect",
+      "from": "multi",
+      "to": "protect",
+      "label": "Spinlock"
+    },
+    {
+      "id": "protect-hook",
+      "from": "protect",
+      "to": "hook",
+      "label": "protection error",
+      "fromSide": "left",
+      "toSide": "right"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "스케줄링 규칙",
+      "items": [
+        "고정 우선순위 선점 스케줄링 — 높은 우선순위 Task가 READY가 되면 즉시 CPU를 가져간다",
+        "같은 우선순위는 activation 순서(FIFO)로 처리한다",
+        "Schedule()은 cooperative reschedule point이고, non-preemptive Task는 같은 코어에서 선점되지 않는다",
+        "StartOS()는 모든 AUTOSAR 코어에서 호출되어야 하며 두 번의 동기화를 수행한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Task · ISR 동작",
+      "items": [
+        "Task 상태 4가지 — SUSPENDED / READY / RUNNING / WAITING",
+        "Basic Task는 WaitEvent를 쓸 수 없고, Extended Task만 WAITING에 머문다",
+        "Resource는 같은 코어의 Task/ISR 사이 mutual exclusion이며 OSEK priority ceiling을 쓴다",
+        "Category 1 ISR은 OS bypass라 보호·타이밍 대상이 아니고, Category 2 ISR만 OS가 관리한다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "시간 · 보호",
+      "items": [
+        "Counter는 hardware/software tick source이고, Alarm은 ActivateTask·SetEvent·Callback·IncrementCounter를 수행한다",
+        "Schedule Table은 하나의 Counter에만 연결되며 expiry point에서 action을 실행한다",
+        "Protection 3종 — memory(MPU) / timing(execution·lock·time frame) / service(API 문맥·객체 접근)",
+        "ProtectionHook 반환값 — PRO_IGNORE · PRO_TERMINATETASKISR · PRO_TERMINATEAPPL · PRO_TERMINATEAPPL_RESTART · PRO_SHUTDOWN"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, OS SWS 4.4.0",
+        "SC1은 OSEK+Schedule Table, SC2는 Timing, SC3는 Memory/Service, SC4는 SC2+SC3 기능 묶음이다",
+        "Stack monitoring과 MPU stack protection은 탐지 시점과 오류 코드가 다르다",
+        "OS generator와 OIL/XML 설정 방식, Hook 구성은 ECU 통합에 따라 달라진다"
+      ]
+    }
+  ]
+}

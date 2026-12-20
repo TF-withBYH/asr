@@ -1,0 +1,266 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "RTE Sender/Receiver 전달",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/rte-workflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "RTE 처리 단계"
+        },
+        "database": {
+          "label": "버퍼 · 큐"
+        },
+        "security": {
+          "label": "거절 · 한계"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "sender",
+      "label": "Sender Runnable"
+    },
+    {
+      "id": "rte",
+      "label": "RTE 통신 계층"
+    },
+    {
+      "id": "receiver",
+      "label": "Receiver Runnable"
+    },
+    {
+      "id": "exception",
+      "label": "거절 · 한계",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "send",
+      "label": "송신 · 검사",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "buffer",
+      "label": "버퍼 · 큐",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "consume",
+      "label": "통지 · 소비",
+      "fromCol": 4,
+      "toCol": 5
+    }
+  ],
+  "mainPath": [
+    "write",
+    "check",
+    "kind",
+    "buffer",
+    "notify",
+    "consume"
+  ],
+  "nodes": [
+    {
+      "id": "write",
+      "lane": "sender",
+      "col": 0,
+      "type": "backend",
+      "icon": "start",
+      "label": "Rte_Write / Rte_Send",
+      "sublabel": "explicit write",
+      "width": 170
+    },
+    {
+      "id": "check",
+      "lane": "rte",
+      "col": 1,
+      "type": "backend",
+      "icon": "decision",
+      "label": "Port 연결됨?",
+      "sublabel": "connector · instance",
+      "width": 170
+    },
+    {
+      "id": "kind",
+      "lane": "rte",
+      "col": 2,
+      "type": "backend",
+      "icon": "decision",
+      "label": "Queued / Unqueued",
+      "sublabel": "event vs data",
+      "width": 180
+    },
+    {
+      "id": "buffer",
+      "lane": "rte",
+      "col": 3,
+      "type": "database",
+      "icon": "database",
+      "label": "Buffer / Queue",
+      "sublabel": "RTE internal",
+      "width": 160
+    },
+    {
+      "id": "notify",
+      "lane": "rte",
+      "col": 4,
+      "type": "backend",
+      "icon": "active",
+      "label": "DataReceivedEvent",
+      "sublabel": "또는 IsUpdated",
+      "width": 180
+    },
+    {
+      "id": "consume",
+      "lane": "receiver",
+      "col": 5,
+      "type": "backend",
+      "icon": "success",
+      "label": "Consumer Runnable",
+      "sublabel": "Rte_Read / Rte_Receive",
+      "width": 180
+    },
+    {
+      "id": "unconnected",
+      "lane": "exception",
+      "col": 1,
+      "type": "security",
+      "icon": "failure",
+      "label": "RTE_E_UNCONNECTED",
+      "sublabel": "port 미연결",
+      "width": 170
+    },
+    {
+      "id": "limit",
+      "lane": "exception",
+      "col": 3,
+      "type": "security",
+      "icon": "failure",
+      "label": "RTE_E_LIMIT",
+      "sublabel": "queue overflow",
+      "width": 160
+    },
+    {
+      "id": "nodata",
+      "lane": "exception",
+      "col": 5,
+      "type": "security",
+      "icon": "waiting",
+      "label": "새 데이터 없음",
+      "sublabel": "Rte_IsUpdated = FALSE",
+      "width": 170
+    }
+  ],
+  "edges": [
+    {
+      "id": "write-check",
+      "from": "write",
+      "to": "check",
+      "variant": "default"
+    },
+    {
+      "id": "check-kind",
+      "from": "check",
+      "to": "kind",
+      "label": "연결됨",
+      "variant": "emphasis"
+    },
+    {
+      "id": "check-unconnected",
+      "from": "check",
+      "to": "unconnected",
+      "label": "미연결",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "kind-buffer",
+      "from": "kind",
+      "to": "buffer",
+      "label": "쓰기",
+      "variant": "emphasis"
+    },
+    {
+      "id": "buffer-notify",
+      "from": "buffer",
+      "to": "notify",
+      "label": "이벤트",
+      "variant": "emphasis"
+    },
+    {
+      "id": "notify-consume",
+      "from": "notify",
+      "to": "consume",
+      "label": "activation",
+      "variant": "emphasis"
+    },
+    {
+      "id": "buffer-limit",
+      "from": "buffer",
+      "to": "limit",
+      "label": "queue full",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "notify-nodata",
+      "from": "notify",
+      "to": "nodata",
+      "label": "변경 없음",
+      "variant": "default",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Sender/Receiver semantic",
+      "items": [
+        "Explicit — Rte_Write/Rte_Read 또는 Rte_Send/Rte_Receive로 직접 접근한다",
+        "Implicit — Rte_IWrite/Rte_IRead가 runnable 전후에 자동으로 buffer를 갱신한다",
+        "Unqueued는 last-is-best 데이터 semantic이고, Queued는 FIFO event history다",
+        "Queue overflow는 RTE_E_LIMIT으로 나타나고, unqueued는 이전 값을 덮어쓴다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "호출 · 배치",
+      "items": [
+        "Same task — direct access 또는 RTE buffer로 전달된다",
+        "Same ECU 다른 task — RTE buffer/queue와 OS event/resource를 사용한다",
+        "다른 partition/core — RTE가 IOC로 위임한다",
+        "다른 ECU — COM/LdCom과 Transformer를 거친다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "C/S와 오류",
+      "items": [
+        "C/S sync는 Rte_Call에서 결과를 받고, async는 Rte_Result에서 받는다",
+        "Timeout은 sync면 Rte_Call, async면 Rte_Result에서 RTE_E_TIMEOUT으로 반환된다",
+        "CanBeInvokedConcurrently=FALSE면 RTE가 server call을 직렬화한다",
+        "대표 오류 — RTE_E_OK · TIMEOUT · LIMIT · COM_STOPPED · COM_BUSY · UNCONNECTED · NO_DATA"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, RTE SWS 4.4.0",
+        "Implicit buffer와 coherency group 구현은 RteImplicitCommunication 설정에 따른다",
+        "Inter-ECU C/S는 transaction handle(client id + sequence counter)로 stale response를 거른다",
+        "Transformer chain과 LdCom 사용 여부는 ECU 통합에 따라 달라진다"
+      ]
+    }
+  ]
+}

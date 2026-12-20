@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7b9427d0-d922-4378-817e-eff447e58256",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\wdgm-workflow.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\wdgm-workflow.html",
+  "specification": {
+    "sha256": "1046ea790365289bde074a579be5489cec55bf5d832041e42f673fc9c11a6f66",
+    "bytes": 5707
+  },
+  "artifact": {
+    "sha256": "f8577e0434ba744b194343c6f6b2e4be4a743e011206dfc9de1364ae12316a2a",
+    "bytes": 946289
+  }
+}

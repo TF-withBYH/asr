@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d32edc10-e34e-4613-b058-ce97559c1423",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-ecum-20261204-230302\\candidate.sequence.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-ecum-20261204-230302\\bswm-ecum-sequence.html",
+  "specification": {
+    "sha256": "021fd8f29877500371b3d5d663c2d8c3339ba20a164d86274788ed968958286b",
+    "bytes": 5159
+  },
+  "artifact": {
+    "sha256": "c14224a2b2fea1cc940f6dd60915926a84d93be567f6df0ff2007cf1716b3362",
+    "bytes": 942762
+  }
+}

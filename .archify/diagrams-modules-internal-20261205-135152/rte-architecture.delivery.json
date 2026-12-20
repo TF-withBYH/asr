@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "273acf73-65c1-4a85-8733-73c2905f17ab",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\rte-architecture.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\rte-architecture.html",
+  "specification": {
+    "sha256": "05401e3e6f0defc397682a846eda27f3a49f0565e2e5e6d7e9b08046114a4132",
+    "bytes": 8148
+  },
+  "artifact": {
+    "sha256": "000b45b0124d9915a4ffd0dea8f6ac6e46c523dc667fc0c6a996733080750c07",
+    "bytes": 954294
+  }
+}

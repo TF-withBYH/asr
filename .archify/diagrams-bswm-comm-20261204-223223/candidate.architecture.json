@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "BswM ↔ ComM 모드 상호작용",
+    "locale": "ko",
+    "output": ".archify/diagrams-bswm-comm-20261204-223223/bswm-comm-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "SWC (Application)"
+        },
+        "backend": {
+          "label": "BSW 모드/상태 서비스"
+        },
+        "messagebus": {
+          "label": "RTE · 통신 스택"
+        },
+        "external": {
+          "label": "버스 (외부)"
+        }
+      }
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "swc",
+      "type": "frontend",
+      "label": "App SWC",
+      "sublabel": "mode requester / mode user",
+      "tag": "RTE port",
+      "explanation": "모드를 요청하거나 통지받는 애플리케이션 소프트웨어 컴포넌트. BswM을 경유하는 구성에서는 모드 요청 포트를 통해 요청하고, ComM 사용자 모드 포트로 현재 모드를 통지받는다."
+    },
+    {
+      "id": "rte",
+      "type": "messagebus",
+      "label": "RTE",
+      "sublabel": "mode ports + BswM task",
+      "explanation": "SWC의 모드 요청 포트를 BswM에 연결하고, BswM/ComM의 모드 스위치를 SWC에 전달한다. BswM_MainFunction의 실행 컨텍스트이기도 하다."
+    },
+    {
+      "id": "bswm",
+      "type": "backend",
+      "label": "BswM",
+      "sublabel": "Mode Arbitration + Mode Control",
+      "tag": "partition당 1개",
+      "emphasis": true,
+      "explanation": "구성된 BswMModeCondition과 BswMRule을 평가해 TRUE가 된 규칙의 BswMActionList를 실행한다. 모든 요청과 표시(indication)를 동일하게 취급하며, action list를 통해 다른 BSW 모듈을 제어한다."
+    },
+    {
+      "id": "comm",
+      "type": "backend",
+      "label": "ComM",
+      "sublabel": "channel state machine",
+      "tag": "channel당 1개",
+      "emphasis": true,
+      "explanation": "사용자 요청을 채널 상태 머신으로 중재하고, Bus State Manager에 모드를 요청한다. main state가 바뀔 때 BswM_ComM_CurrentMode()로 BswM에 통지하고 RTE를 통해 사용자에게도 통지한다."
+    },
+    {
+      "id": "ecum",
+      "type": "backend",
+      "label": "EcuM",
+      "sublabel": "ECU state / shutdown target",
+      "explanation": "ECU 상태를 관리하고 shutdown target(SLEEP/OFF/RESET)을 결정한다. EcuM-Flex에서는 BswM이 통신 허용 여부를 결정하도록 상태를 표시한다."
+    },
+    {
+      "id": "cansm",
+      "type": "messagebus",
+      "label": "CanSM",
+      "sublabel": "bus mode manager",
+      "explanation": "ComM의 요청을 받아 CAN 컨트롤러/PDU 모드를 제어하고, 결과를 ComM_BusSM_ModeIndication()으로 되돌려 준다."
+    },
+    {
+      "id": "canif",
+      "type": "messagebus",
+      "label": "CanIf / CAN Driver",
+      "sublabel": "controller + PDU mode",
+      "explanation": "컨트롤러 모드와 PDU 모드를 실제 하드웨어에 적용한다. 송수신 프레임의 하위 경로를 담당한다."
+    },
+    {
+      "id": "com",
+      "type": "messagebus",
+      "label": "Com",
+      "sublabel": "I-PDU group",
+      "explanation": "I-PDU 그룹의 시작/정지를 통해 실제 신호 송수신을 켜고 끈다. BswM의 BswMPduGroupSwitch action이 Com_IpduGroupStart/Stop을 호출한다."
+    },
+    {
+      "id": "bus",
+      "type": "external",
+      "label": "CAN Bus",
+      "sublabel": "network partners",
+      "explanation": "다른 ECU와 공유하는 물리 버스. SILENT 상태에서도 수신은 유지되므로 버스 트래픽은 계속 보일 수 있다."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Application (SWC)",
+      "wraps": [
+        "swc"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "BSW Services — Mode Management",
+      "wraps": [
+        "bswm",
+        "ecum"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "COM Stack — Communication Management",
+      "wraps": [
+        "comm",
+        "cansm",
+        "canif",
+        "com"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "swc-request",
+      "from": "swc",
+      "to": "rte",
+      "label": "[REQ] 모드 요청"
+    },
+    {
+      "id": "rte-to-bswm",
+      "from": "rte",
+      "to": "bswm",
+      "label": "[REQ] BswMModeRequestPort"
+    },
+    {
+      "id": "bswm-request-mode",
+      "from": "bswm",
+      "to": "comm",
+      "label": "[REQ] ComM_RequestComMode",
+      "variant": "emphasis"
+    },
+    {
+      "id": "comm-indication",
+      "from": "comm",
+      "to": "bswm",
+      "label": "[IND] BswM_ComM_CurrentMode",
+      "variant": "dashed"
+    },
+    {
+      "id": "comm-user-switch",
+      "from": "comm",
+      "to": "rte",
+      "label": "[IND] user mode switch"
+    },
+    {
+      "id": "rte-switch-swc",
+      "from": "rte",
+      "to": "swc",
+      "label": "[SW] Rte_Switch()"
+    },
+    {
+      "id": "comm-to-cansm",
+      "from": "comm",
+      "to": "cansm",
+      "label": "[REQ] CanSM_RequestComMode(Ch)"
+    },
+    {
+      "id": "cansm-indication",
+      "from": "cansm",
+      "to": "comm",
+      "label": "[IND] ComM_BusSM_ModeIndication"
+    },
+    {
+      "id": "cansm-to-canif",
+      "from": "cansm",
+      "to": "canif",
+      "label": "[SW] controller / PDU mode"
+    },
+    {
+      "id": "pdu-data",
+      "from": "canif",
+      "to": "com",
+      "label": "[DATA] I-PDU via PduR",
+      "variant": "dashed"
+    },
+    {
+      "id": "bswm-pdu-group",
+      "from": "bswm",
+      "to": "com",
+      "label": "[API] Com_IpduGroupStart/Stop()"
+    },
+    {
+      "id": "bswm-shutdown",
+      "from": "bswm",
+      "to": "ecum",
+      "label": "[REQ] EcuM_SelectShutdownTarget()"
+    },
+    {
+      "id": "ecum-indication",
+      "from": "ecum",
+      "to": "bswm",
+      "label": "[IND] BswM_EcuM_CurrentState()"
+    },
+    {
+      "id": "can-frames",
+      "from": "canif",
+      "to": "bus",
+      "label": "[DATA] CAN frames",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "BswM ↔ ComM 계약",
+      "items": [
+        "ComM → BswM: main state 변화마다 BswM_ComM_CurrentMode(Network, mode) 호출 (BswMComMIndication)",
+        "BswM → ComM: action list가 ComM_RequestComMode(User, FULL|NO)를 호출 (BswMComMModeSwitch)",
+        "통신 허용 게이트: ComM_CommunicationAllowed(Channel, TRUE|FALSE) (BswMComMAllowCom, EcuM-Flex)",
+        "모드 제한: ComM_LimitChannelToNoComMode(Channel, Status) (BswMComMModeLimitation)",
+        "그림에는 대표 action만 표시했으며, 실제 action list 구성은 ECU Extract에 따라 달라진다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "BswM 평가 구조",
+      "items": [
+        "BswMModeCondition: BswMModeRequestPort 값이 특정 모드와 EQUAL / NOT_EQUAL인지 평가",
+        "BswMLogicalExpression: AND, OR, XOR, NOT, NAND로 조건 결합",
+        "BswMRule: 식이 TRUE가 되면 연결된 BswMActionList 실행 (변화 감지 기반)",
+        "처리 시점: BSWM_IMMEDIATE는 호출 컨텍스트, BSWM_DEFERRED는 BswM_MainFunction"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "표기 규칙",
+      "items": [
+        "[REQ] 모드 요청 — 모드 값을 실어 보내는 요청",
+        "[IND] 모드 표시 — 현재 모드/상태를 알리는 콜백 또는 통지",
+        "[API] 직접 함수 호출 — action list가 BSW API를 호출",
+        "[SW] 모드 스위치 — Rte_Switch / SchM_Switch 통지",
+        "[DATA] 데이터 경로 — 모드 제어가 아닌 PDU 흐름"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, CAN 채널, ComMNmVariant = FULL",
+        "PNC 통지 BswM_ComM_CurrentPNCMode()는 PNC 지원 구성에서만 존재",
+        "BswM_ComM_InitiateReset()는 ComM이 shutdown을 요청하는 구성에서만 사용",
+        "SWC가 ComM_UserRequest로 직접 요청하는 구성은 BswM을 경유하지 않음",
+        "ComM→BswM 통지는 BswMComMIndication이 구성된 경우에만 발생"
+      ]
+    }
+  ]
+}

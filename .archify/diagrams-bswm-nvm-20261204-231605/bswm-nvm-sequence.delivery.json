@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b66a8b95-d62d-4253-a01b-9e1d4b497127",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-nvm-20261204-231605\\candidate.sequence.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-nvm-20261204-231605\\bswm-nvm-sequence.html",
+  "specification": {
+    "sha256": "ab8e47194b00396fe5bbfbb4b809785088e11f9d7450851608d4653ef0889966",
+    "bytes": 5024
+  },
+  "artifact": {
+    "sha256": "0ae36d087d88c3d5da260af6e63d4aebff666b3b5b0f6bc0488f7c971f95fc2a",
+    "bytes": 942498
+  }
+}

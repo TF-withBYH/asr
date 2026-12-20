@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "감시 실패 → 파티션 재시작: WdgM → BswM",
+    "locale": "ko",
+    "output": ".archify/diagrams-bswm-wdgm-20261204-233500/bswm-wdgm-sequence.html",
+    "viewBox": [1080, 520],
+    "quality_profile": "showcase",
+    "legend": { "mode": "hidden" }
+  },
+  "participants": [
+    { "id": "swc", "type": "frontend", "label": "Supervised SWC", "sublabel": "partition" },
+    { "id": "wdgm", "type": "backend", "label": "WdgM", "sublabel": "supervision", "emphasis": true },
+    { "id": "bswm", "type": "backend", "label": "BswM", "sublabel": "rules + actions", "emphasis": true },
+    { "id": "restart", "type": "backend", "label": "Restart Task", "sublabel": "OS / RTE" }
+  ],
+  "segments": [
+    { "from": 150, "to": 250, "label": "FAILURE DETECTION" },
+    { "from": 260, "to": 420, "label": "PARTITION RESTART" }
+  ],
+  "messages": [
+    {
+      "id": "checkpoint",
+      "from": "swc",
+      "to": "wdgm",
+      "y": 160,
+      "label": "[API] WdgM_CheckpointReached()",
+      "variant": "default"
+    },
+    {
+      "id": "reset-request",
+      "from": "wdgm",
+      "to": "bswm",
+      "y": 210,
+      "label": "[REQ] BswM_WdgM_RequestPartitionReset(App)",
+      "variant": "emphasis",
+      "note": "Local Supervision Status = FAILED"
+    },
+    {
+      "id": "restart-action",
+      "from": "bswm",
+      "to": "restart",
+      "y": 270,
+      "label": "[SW] partition restart action",
+      "variant": "dashed",
+      "note": "rule → action list (구성 의존)"
+    },
+    {
+      "id": "partition-restarted",
+      "from": "restart",
+      "to": "bswm",
+      "y": 320,
+      "label": "[IND] BswM_BswMPartitionRestarted()",
+      "variant": "dashed",
+      "note": "BswM 파티션이 대상인 경우"
+    },
+    {
+      "id": "partition-reinit",
+      "from": "restart",
+      "to": "swc",
+      "y": 370,
+      "label": "[SW] partition re-init",
+      "variant": "default"
+    }
+  ],
+  "activations": [
+    { "participant": "wdgm", "from": 155, "to": 282, "type": "backend" },
+    { "participant": "bswm", "from": 205, "to": 392, "type": "backend" },
+    { "participant": "restart", "from": 265, "to": 380, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "핸드셰이크 요점",
+      "items": [
+        "WdgM이 supervised entity의 Local Supervision Status = FAILED를 감지한다.",
+        "OS-Application이 구성된 경우 BswM_WdgM_RequestPartitionReset(Application)을 호출한다.",
+        "BswM은 rule을 평가해 구성된 action list로 파티션 재시작을 실행한다.",
+        "재시작 후 Restart Task가 BswM_BswMPartitionRestarted()로 재시작 사실을 알린다.",
+        "대상 파티션은 BswMWdgMRequestPartitionResetRef로 매핑된다."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "BswM이 결정하는 것",
+      "items": [
+        "요청 자체는 '재시작/종료 요청'이며, 실제 반응은 BswM rule과 action list가 결정한다.",
+        "파티션만 재시작할지, ECU reset/shutdown으로 확대할지도 구성에 달려 있다.",
+        "WdgM으로 되돌려 주는 표준 BswM action은 없다.",
+        "BswMWdgMEnabled = true가 아니면 이 API는 사용할 수 없다 (기본값 false)."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, WdgM SWS 4.4.0.",
+        "WdgM → BswM 인터페이스는 WdgM의 optional interface다.",
+        "비신뢰(non-trusted) 파티션 시나리오를 전제로 한다.",
+        "재시작 방식, action list 순서, Dem 연동 여부는 ECU Extract에 따라 다르다."
+      ]
+    }
+  ]
+}

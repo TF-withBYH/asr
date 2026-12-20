@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "EcuM 종료 · 슬립 분기",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/ecum-workflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": { "label": "EcuM 동작 단계" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "entry", "label": "종료 요청" },
+    { "id": "sleep", "label": "SLEEP 경로" },
+    { "id": "down", "label": "SHUTDOWN 경로" }
+  ],
+  "phases": [
+    { "id": "request", "label": "요청 · 분기", "fromCol": 0, "toCol": 1 },
+    { "id": "stop", "label": "정지", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "finish", "label": "복귀 · 종료", "fromCol": 4, "toCol": 5 }
+  ],
+  "mainPath": ["trigger", "target", "sleep-arm", "halt", "wakeup", "resume"],
+  "nodes": [
+    {
+      "id": "trigger",
+      "lane": "entry",
+      "col": 0,
+      "type": "backend",
+      "icon": "start",
+      "label": "EcuM_GoDownHaltPoll()",
+      "sublabel": "caller 전달",
+      "width": 170
+    },
+    {
+      "id": "target",
+      "lane": "entry",
+      "col": 1,
+      "type": "backend",
+      "icon": "decision",
+      "label": "Shutdown Target?",
+      "sublabel": "SLEEP / RESET / OFF",
+      "width": 160
+    },
+    {
+      "id": "sleep-arm",
+      "lane": "sleep",
+      "col": 2,
+      "type": "backend",
+      "icon": "waiting",
+      "label": "Wakeup Source Arm",
+      "sublabel": "sleep mode 적용",
+      "width": 160
+    },
+    {
+      "id": "halt",
+      "lane": "sleep",
+      "col": 3,
+      "type": "backend",
+      "icon": "moon",
+      "label": "Halt 또는 Poll",
+      "sublabel": "scheduler 정지",
+      "width": 160
+    },
+    {
+      "id": "wakeup",
+      "lane": "sleep",
+      "col": 4,
+      "type": "backend",
+      "icon": "active",
+      "label": "Wakeup Event",
+      "sublabel": "validation 통과",
+      "width": 160
+    },
+    {
+      "id": "resume",
+      "lane": "sleep",
+      "col": 5,
+      "type": "backend",
+      "icon": "success",
+      "label": "UP Phase 복귀",
+      "sublabel": "driver restart",
+      "width": 150
+    },
+    {
+      "id": "deinit",
+      "lane": "down",
+      "col": 2,
+      "type": "backend",
+      "icon": "stop",
+      "label": "BswM / SchM DeInit",
+      "sublabel": "pending wakeup 확인",
+      "width": 160
+    },
+    {
+      "id": "shutdown-os",
+      "lane": "down",
+      "col": 3,
+      "type": "backend",
+      "icon": "stop",
+      "label": "ShutdownOS()",
+      "sublabel": "shutdown hook",
+      "width": 160
+    },
+    {
+      "id": "callout",
+      "lane": "down",
+      "col": 4,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "OnGoOff Callout",
+      "sublabel": "EcuM_Shutdown()",
+      "width": 160
+    },
+    {
+      "id": "reset",
+      "lane": "down",
+      "col": 5,
+      "type": "backend",
+      "icon": "failure",
+      "label": "Reset / Switch Off",
+      "sublabel": "EcuM_AL_Reset · SwitchOff",
+      "width": 170
+    }
+  ],
+  "edges": [
+    { "id": "trigger-target", "from": "trigger", "to": "target", "variant": "default" },
+    { "id": "to-sleep", "from": "target", "to": "sleep-arm", "label": "SLEEP", "variant": "emphasis" },
+    { "id": "to-shutdown", "from": "target", "to": "deinit", "label": "RESET / OFF", "variant": "default" },
+    { "id": "sleep-halt", "from": "sleep-arm", "to": "halt", "variant": "default" },
+    { "id": "halt-wakeup", "from": "halt", "to": "wakeup", "variant": "default" },
+    { "id": "wakeup-resume", "from": "wakeup", "to": "resume", "variant": "emphasis" },
+    { "id": "deinit-shutdown", "from": "deinit", "to": "shutdown-os", "variant": "default" },
+    { "id": "shutdown-callout", "from": "shutdown-os", "to": "callout", "variant": "default" },
+    { "id": "callout-reset", "from": "callout", "to": "reset", "variant": "default" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "분기 기준",
+      "items": [
+        "EcuM_GoDownHaltPoll(caller)은 미리 선택된 shutdown target을 보고 경로를 결정한다.",
+        "SLEEP — sleep mode 적용, wakeup source arm, Halt/Poll 대기.",
+        "RESET / OFF — BswM/SchM de-init 후 ShutdownOS()와 callout 수행.",
+        "SHUTDOWN 중 wakeup이 오면 종료를 마친 뒤 restart한다."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "SLEEP 경로의 본질",
+      "items": [
+        "OS는 shutdown되지 않고 scheduler만 멈춘다.",
+        "wakeup event는 PENDING → VALIDATED를 거쳐야 복귀한다.",
+        "Halt는 코드를 실행하지 않고, Poll은 코드를 실행하며 확인한다.",
+        "복귀 시 driver restart와 RAM hash 확인(옵션)을 수행한다."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, EcuM-Flex.",
+        "callout 이름과 driver restart 목록은 ECU 통합에 따라 다르다.",
+        "multi-core에서는 master core가 전체 shutdown을 조정한다.",
+        "pending wakeup이 있으면 target이 RESET으로 바뀔 수 있다."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-wdgm-20261204-233500\\candidate.sequence.json",
+    "sha256": "19bbe91b5c86770d23b3f929d20835aff5749eae58f5e3ca839113d8bcc34f9b",
+    "bytes": 3762
+  },
+  "artifact": {
+    "path": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-wdgm-20261204-233500\\bswm-wdgm-sequence.html",
+    "sha256": "4fd91294c88c17fcde88bf7ae70763e27082a7cf9ac1545e6ced2e789f8c5a9b",
+    "bytes": 934876
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-wdgm-20261204-233500\\review-2\\bswm-wdgm-sequence.finalize.json",
+    "summaryReceipt": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-wdgm-20261204-233500\\review-2\\bswm-wdgm-sequence.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-bswm-wdgm-20261204-233500\\review-2\\bswm-wdgm-sequence.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T13:35:43.124Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4656,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

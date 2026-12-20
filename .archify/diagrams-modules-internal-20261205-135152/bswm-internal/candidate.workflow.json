@@ -1,0 +1,261 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "BswM 처리 흐름",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/bswm-internal/bswm-internal-workflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "BswM 동작 단계"
+        },
+        "database": {
+          "label": "상태 저장"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "input",
+      "label": "입력 · Mode Request Port"
+    },
+    {
+      "id": "sched",
+      "label": "스케줄러 · 대기"
+    },
+    {
+      "id": "arb",
+      "label": "Mode Arbitration"
+    },
+    {
+      "id": "control",
+      "label": "Mode Control"
+    }
+  ],
+  "phases": [
+    {
+      "id": "intake",
+      "label": "수신",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "arbitrate",
+      "label": "중재",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "execute",
+      "label": "실행",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ],
+  "groups": [
+    {
+      "id": "action_group",
+      "label": "BswMActionListItem",
+      "lane": "control",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "req",
+    "store",
+    "when",
+    "eval",
+    "changed",
+    "act"
+  ],
+  "nodes": [
+    {
+      "id": "req",
+      "lane": "input",
+      "col": 0,
+      "type": "backend",
+      "icon": "start",
+      "label": "모드 요청 / 표시",
+      "sublabel": "RTE port · BSW C API",
+      "width": 150
+    },
+    {
+      "id": "store",
+      "lane": "input",
+      "col": 1,
+      "type": "database",
+      "icon": "database",
+      "label": "Request Port 갱신",
+      "sublabel": "최신 모드 값",
+      "width": 150
+    },
+    {
+      "id": "when",
+      "lane": "arb",
+      "col": 2,
+      "type": "backend",
+      "icon": "decision",
+      "label": "즉시 처리?",
+      "sublabel": "BswMRequestProcessing",
+      "tag": "IMMEDIATE / DEFERRED",
+      "width": 150
+    },
+    {
+      "id": "main",
+      "lane": "sched",
+      "col": 3,
+      "type": "backend",
+      "icon": "clock",
+      "label": "BswM_MainFunction",
+      "sublabel": "주기 실행",
+      "width": 150
+    },
+    {
+      "id": "eval",
+      "lane": "arb",
+      "col": 3,
+      "type": "backend",
+      "icon": "decision",
+      "label": "Rule 평가",
+      "sublabel": "Condition → Expression",
+      "width": 150
+    },
+    {
+      "id": "changed",
+      "lane": "arb",
+      "col": 4,
+      "type": "backend",
+      "icon": "decision",
+      "label": "결과 전이?",
+      "sublabel": "FALSE → TRUE",
+      "width": 140
+    },
+    {
+      "id": "act",
+      "lane": "control",
+      "col": 5,
+      "type": "backend",
+      "icon": "success",
+      "label": "Action List 실행",
+      "sublabel": "BswMActionListItem 순서",
+      "width": 160,
+      "emphasis": true
+    },
+    {
+      "id": "idle",
+      "lane": "sched",
+      "col": 4,
+      "type": "backend",
+      "icon": "stop",
+      "label": "변화 없음",
+      "sublabel": "action 없음",
+      "width": 120
+    }
+  ],
+  "edges": [
+    {
+      "id": "receive",
+      "from": "req",
+      "to": "store",
+      "variant": "default"
+    },
+    {
+      "id": "store-to-when",
+      "from": "store",
+      "to": "when",
+      "variant": "default"
+    },
+    {
+      "id": "immediate",
+      "from": "when",
+      "to": "eval",
+      "label": "IMMEDIATE",
+      "variant": "emphasis"
+    },
+    {
+      "id": "deferred",
+      "from": "when",
+      "to": "main",
+      "label": "DEFERRED",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "next-cycle",
+      "from": "main",
+      "to": "eval",
+      "label": "다음 주기",
+      "variant": "dashed"
+    },
+    {
+      "id": "evaluate",
+      "from": "eval",
+      "to": "changed",
+      "variant": "default"
+    },
+    {
+      "id": "true-branch",
+      "from": "changed",
+      "to": "act",
+      "label": "TRUE",
+      "variant": "emphasis"
+    },
+    {
+      "id": "false-branch",
+      "from": "changed",
+      "to": "idle",
+      "label": "FALSE",
+      "variant": "default",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "평가 구조",
+      "items": [
+        "BswMModeCondition — Mode Request Port 값이 특정 모드와 EQUAL / NOT_EQUAL인지 평가",
+        "BswMLogicalExpression — AND, OR, XOR, NOT, NAND로 조건 결합 (평가 순서는 미정의)",
+        "BswMRule — 식 결과가 TRUE로 전이될 때 연결된 BswMActionList 실행",
+        "Rule 결과 메모리로 이전 값을 유지해 변화만 감지한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "IMMEDIATE vs DEFERRED",
+      "items": [
+        "IMMEDIATE — 요청을 받은 호출자 컨텍스트에서 해당 포트를 쓰는 rule만 평가",
+        "DEFERRED — 다음 BswM_MainFunction에서 평가 (deferred 조건을 쓰는 모든 rule)",
+        "MainFunction 실행 중 들어온 요청은 지연된다: IMMEDIATE는 종료 직전, DEFERRED는 다음 주기",
+        "실행 컨텍스트가 ISR일 수 있으므로 action list 구성 시 주의가 필요하다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Action List 실행",
+      "items": [
+        "BswMActionList의 BswMActionListItem을 구성된 순서대로 실행",
+        "item 예: BswM_RequestMode, Rte_Switch, ComM/PDU group 제어, EcuM action, user callout",
+        "item이 E_NOT_OK를 반환하면 구성에 따라 BSWM_E_ACTION_FAILED를 Det에 보고",
+        "action이 BswM_RequestMode를 호출하면 arbitration으로 재진입한다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0",
+        "BswM 구현은 코드 생성 방식 또는 rule interpreter 방식일 수 있다",
+        "rule/action list의 실제 구성과 처리 순서는 ECU Extract에 따라 다르다",
+        "BswM은 partition마다 1개 인스턴스가 존재한다"
+      ]
+    }
+  ]
+}

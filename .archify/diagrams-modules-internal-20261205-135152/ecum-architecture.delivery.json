@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a08a57b7-7397-4454-82b0-8fa6d13a22b2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\ecum-architecture.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\ecum-architecture.html",
+  "specification": {
+    "sha256": "a5f5582fc746911ef4d5cd68098c17e6a09f1a014f22b3927cc94398e7e070f3",
+    "bytes": 5851
+  },
+  "artifact": {
+    "sha256": "ba0bdfff828f2f6c0697df4f9bed9e1eac8aa96472d710a0c262e800d1f67dd9",
+    "bytes": 945579
+  }
+}

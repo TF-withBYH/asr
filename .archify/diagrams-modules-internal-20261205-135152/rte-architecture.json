@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "RTE 내부 구조",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/rte-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "RTE 생성 · 실행"
+        },
+        "database": {
+          "label": "설정 · 계약"
+        },
+        "external": {
+          "label": "하위 계층"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "swc",
+      "type": "backend",
+      "label": "SWC · Runnable",
+      "sublabel": "port · RTEEvent",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        220,
+        64
+      ],
+      "explanation": "SWC는 task나 thread를 직접 만들지 않는다. Port와 RunnableEntity, RTEEvent로 실행 계약을 선언한다."
+    },
+    {
+      "id": "contract",
+      "type": "database",
+      "label": "Contract Phase",
+      "sublabel": "Rte_<SWC>.h",
+      "pos": [
+        320,
+        40
+      ],
+      "size": [
+        220,
+        64
+      ],
+      "explanation": "SWC type과 port/interface로 application header를 만든다. source-code SWC와 object-code SWC가 같은 계약을 공유하게 한다."
+    },
+    {
+      "id": "gen",
+      "type": "backend",
+      "label": "Generation Phase",
+      "sublabel": "Rte.c · SchM · task body",
+      "emphasis": true,
+      "pos": [
+        600,
+        40
+      ],
+      "size": [
+        250,
+        88
+      ],
+      "explanation": "ECU configuration과 system description으로 ECU별 RTE 코드를 생성한다. RTE generator는 OS task를 만들지 않고 task body만 만든다."
+    },
+    {
+      "id": "config",
+      "type": "database",
+      "label": "ECU Configuration",
+      "sublabel": "RteGeneration · Task Mapping",
+      "pos": [
+        40,
+        180
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "explanation": "RteEventToTaskMapping·RteOsInteraction·RteImplicitCommunication 같은 컨테이너가 생성 결과와 런타임 배치를 결정한다."
+    },
+    {
+      "id": "sched",
+      "type": "backend",
+      "label": "Event · Task Mapping",
+      "sublabel": "RTEEvent → OS Task",
+      "pos": [
+        320,
+        180
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "explanation": "RTEEvent가 Runnable을 activate 또는 wakeup하고, 매핑된 OS Task의 task body가 Runnable entry point를 호출한다."
+    },
+    {
+      "id": "comm",
+      "type": "backend",
+      "label": "Communication",
+      "sublabel": "S/R · C/S · queued",
+      "pos": [
+        600,
+        180
+      ],
+      "size": [
+        250,
+        70
+      ],
+      "explanation": "Sender/Receiver와 Client/Server 호출을 배치와 무관한 semantic으로 제공한다. Queued는 event, unqueued는 last-is-best 데이터다."
+    },
+    {
+      "id": "mode",
+      "type": "backend",
+      "label": "Mode · Trigger",
+      "sublabel": "mode machine · trigger",
+      "pos": [
+        40,
+        320
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "explanation": "Mode manager의 전환을 mode machine instance에 반영하고, external/internal/inter-BSW trigger로 Runnable activation을 발생시킨다."
+    },
+    {
+      "id": "bsw",
+      "type": "backend",
+      "label": "SchM / BSW Scheduler",
+      "sublabel": "BswEvent · main function",
+      "pos": [
+        320,
+        320
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "explanation": "BSW main function과 BswEvent를 OS task에 통합한다. 별도 스케줄러가 아니라 AUTOSAR OS 위의 통합 계층이다."
+    },
+    {
+      "id": "lower",
+      "type": "external",
+      "label": "OS · COM · IOC · NvM",
+      "sublabel": "lower layers",
+      "pos": [
+        600,
+        320
+      ],
+      "size": [
+        250,
+        70
+      ],
+      "explanation": "RTE는 실제 전송과 저장을 하위 모듈에 위임한다. OS-Application/코어 경계를 넘을 때는 IOC를 사용한다."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "RTE (ECU마다 1개 · 생성 코드)",
+      "wraps": [
+        "swc",
+        "contract",
+        "gen",
+        "config",
+        "sched",
+        "comm",
+        "mode",
+        "bsw",
+        "lower"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "swc-contract",
+      "from": "swc",
+      "to": "contract",
+      "label": "type · port",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "contract-gen",
+      "from": "contract",
+      "to": "gen",
+      "label": "header",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "gen-comm",
+      "from": "gen",
+      "to": "comm",
+      "label": "통신 코드",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "gen-sched",
+      "from": "gen",
+      "to": "sched",
+      "label": "task body",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "comm-sched",
+      "from": "comm",
+      "to": "sched",
+      "label": "수신",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "mode-sched",
+      "from": "mode",
+      "to": "sched",
+      "label": "activation",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "sched-bsw",
+      "from": "sched",
+      "to": "bsw",
+      "label": "BswEvent",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "bsw-lower",
+      "from": "bsw",
+      "to": "lower",
+      "label": "OS task",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "comm-lower",
+      "from": "comm",
+      "to": "lower",
+      "label": "COM · IOC",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "config-mode",
+      "from": "config",
+      "to": "mode",
+      "label": "mode 설정",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "RTE 생성",
+      "items": [
+        "Contract Phase — SWC type과 port/interface로 Rte_<SWC>.h를 생성한다",
+        "Generation Phase — ECU config와 system description으로 RTE 코드·task body·SchM·IOC config를 생성한다",
+        "RTE는 ECU마다 하나이며 같은 입력이면 같은 출력을 만든다",
+        "RTE generator는 OS task를 만들지 않고 task body만 생성한다 — task는 ECU configuration이 결정한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Runnable · Event",
+      "items": [
+        "Runnable category 1A는 implicit만, 1B는 explicit까지, 2는 WaitPoint에서 block할 수 있다",
+        "RTEEvent 15종 — Timing · DataReceived · OperationInvoked · ModeSwitch · Trigger · Init 등",
+        "Activation은 새 실행 instance를 시작하고, Wakeup은 WaitPoint에서 대기 중인 Runnable을 재개한다",
+        "Category 2는 보통 extended task에 매핑되고 Rte_Receive·Rte_Result 등에서 block한다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "통신 · 모드",
+      "items": [
+        "S/R explicit은 Rte_Read/Write/Send/Receive, implicit은 runnable 전후 자동 read/write다",
+        "C/S는 sync면 Rte_Call에서, async면 Rte_Result에서 결과를 받는다",
+        "Mode switch는 mode disabling → on-exit → on-transition → on-entry → ack 순서로 진행된다",
+        "Mode disabling은 새 activation만 막고 이미 실행 중인 runnable을 kill하지 않는다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, RTE SWS 4.4.0",
+        "PreBuild/PostBuild variant 지원과 generated code 구조는 RTE generator에 따라 다르다",
+        "Direct function call 최적화는 same partition·sync·no queue 같은 조건에서만 적용된다",
+        "OS-Application/코어 경계를 넘는 통신은 RTE가 IOC로 위임한다"
+      ]
+    }
+  ]
+}

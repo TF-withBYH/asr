@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "734854dd-1baf-4ebe-b728-93f2a6c54a60",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\hwtestmanager-architecture.json",
+  "output": "C:\\Users\\youhw\\OneDrive\\Desktop\\STUDY\\automotive\\ASR440\\.archify\\diagrams-modules-internal-20261205-135152\\hwtestmanager-architecture.html",
+  "specification": {
+    "sha256": "87e6d418e6781864ca0bd41534ff9ed659ca9d6695ed8bc30e2f3ccd41dcc424",
+    "bytes": 8112
+  },
+  "artifact": {
+    "sha256": "7bfbe67935950612a3edcdf4a76c5057a32c48abb9d5dc1d5d3336ce33c821a9",
+    "bytes": 954923
+  }
+}

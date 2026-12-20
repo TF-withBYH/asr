@@ -1,0 +1,270 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "HWTestManager Shutdown Test · Reset",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/hwtestmanager-workflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "테스트 실행 단계"
+        },
+        "database": {
+          "label": "결과 보존"
+        },
+        "security": {
+          "label": "실패 반응"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "shutdown",
+      "label": "BswM · EcuM"
+    },
+    {
+      "id": "htmss",
+      "label": "HTMSS"
+    },
+    {
+      "id": "mstp",
+      "label": "MSTP / Wrapper"
+    },
+    {
+      "id": "mcu",
+      "label": "Mcu · Reset"
+    },
+    {
+      "id": "error",
+      "label": "실패 반응",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "request",
+      "label": "shutdown 요청",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "test",
+      "label": "테스트 · reset",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "collect",
+      "label": "다음 startup",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ],
+  "mainPath": [
+    "target",
+    "start",
+    "busy",
+    "test",
+    "reset",
+    "collect"
+  ],
+  "nodes": [
+    {
+      "id": "target",
+      "lane": "shutdown",
+      "col": 0,
+      "type": "backend",
+      "icon": "start",
+      "label": "BswM Shutdown Target",
+      "sublabel": "HWTEST_OFF / RESET",
+      "width": 180
+    },
+    {
+      "id": "start",
+      "lane": "shutdown",
+      "col": 1,
+      "type": "backend",
+      "icon": "active",
+      "label": "HTMSS_StartTest()",
+      "sublabel": "HTMSS_SHUTDOWN",
+      "width": 180
+    },
+    {
+      "id": "busy",
+      "lane": "htmss",
+      "col": 2,
+      "type": "backend",
+      "icon": "active",
+      "label": "HTMSS_BUSY",
+      "sublabel": "trigger 완료",
+      "width": 160
+    },
+    {
+      "id": "test",
+      "lane": "mstp",
+      "col": 3,
+      "type": "backend",
+      "icon": "neutral",
+      "label": "MSTP Shutdown Test",
+      "sublabel": "vendor wrapper",
+      "width": 180
+    },
+    {
+      "id": "reset",
+      "lane": "mcu",
+      "col": 4,
+      "type": "backend",
+      "icon": "failure",
+      "label": "MCU_HWTEST_RESET",
+      "sublabel": "reset",
+      "width": 180
+    },
+    {
+      "id": "collect",
+      "lane": "htmss",
+      "col": 5,
+      "type": "backend",
+      "icon": "decision",
+      "label": "GetTestStatus()",
+      "sublabel": "다음 startup",
+      "width": 170
+    },
+    {
+      "id": "save",
+      "lane": "error",
+      "col": 3,
+      "type": "database",
+      "icon": "database",
+      "label": "결과 보존",
+      "sublabel": "reset 후 접근",
+      "width": 150
+    },
+    {
+      "id": "hook",
+      "lane": "error",
+      "col": 5,
+      "type": "security",
+      "icon": "failure",
+      "label": "ShutdownTestErrorHook",
+      "sublabel": "integrator",
+      "width": 190
+    },
+    {
+      "id": "normal",
+      "lane": "shutdown",
+      "col": 5,
+      "type": "backend",
+      "icon": "success",
+      "label": "정상 기동 계속",
+      "sublabel": "HTMSS_STATUS_OK",
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "id": "target-start",
+      "from": "target",
+      "to": "start",
+      "label": "선택됨",
+      "variant": "default"
+    },
+    {
+      "id": "start-busy",
+      "from": "start",
+      "to": "busy",
+      "label": "trigger",
+      "variant": "emphasis"
+    },
+    {
+      "id": "busy-test",
+      "from": "busy",
+      "to": "test",
+      "label": "실행",
+      "variant": "emphasis"
+    },
+    {
+      "id": "test-save",
+      "from": "test",
+      "to": "save",
+      "label": "결과 기록",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "test-reset",
+      "from": "test",
+      "to": "reset",
+      "label": "reset",
+      "variant": "emphasis"
+    },
+    {
+      "id": "reset-collect",
+      "from": "reset",
+      "to": "collect",
+      "label": "다음 startup",
+      "variant": "emphasis"
+    },
+    {
+      "id": "collect-normal",
+      "from": "collect",
+      "to": "normal",
+      "label": "OK",
+      "variant": "emphasis"
+    },
+    {
+      "id": "collect-hook",
+      "from": "collect",
+      "to": "hook",
+      "label": "NOK",
+      "variant": "default",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "두 shutdown 경로",
+      "items": [
+        "HWTEST_OFF — reset 없이 종료/전원 차단. 결과를 즉시 읽거나 다음 startup에서 수집한다",
+        "HWTEST_RESET — MSTP가 MCU_HWTEST_RESET을 발생시키고, 다음 startup에서 결과를 수집한다",
+        "BswM이 shutdown target을 선택하고 EcuM이 HTMSS_StartTest(SHUTDOWN)를 호출한다",
+        "HTMSS_StartTest가 성공해도 결과는 아직 없을 수 있다 — HTMSS_BUSY를 확인한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "reset 후 결과 수집",
+      "items": [
+        "Shutdown test 결과는 reset 후에도 접근 가능한 메모리/레지스터에 유지되어야 한다",
+        "다음 startup에서 EcuM/HTMSS가 Mcu_GetResetReason()으로 MCU_HWTEST_RESET을 확인한다",
+        "HTMSS_Init이 reset reason을 보고 shutdown 결과 수집 경로로 분기한다",
+        "HTMSS_GetTestStatus(SHUTDOWN)가 결과를 채우고 상태를 IDLE로 되돌린다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "실패 반응",
+      "items": [
+        "NOK이면 EcuM이 HTMSS_ShutdownTestErrorHook을 호출한다",
+        "Hook 내용(reset/halt/safe state/degradation)은 integrator와 safety concept이 결정한다",
+        "Shutdown 실패는 이미 종료된 뒤 발견되므로 reset loop 방지 판단이 필요하다",
+        "INVALID/UNINIT도 integrator가 처리 방법을 정해야 한다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, HTMSS SWS 4.4.0",
+        "SWS 9.1.4(reset 직후 처리)와 9.1.5(reset 후 수집)의 실제 순서는 integrator 구현에 따른다",
+        "MSTP가 비동기면 HTMSS가 결과 준비를 polling하거나 wrapper가 완료를 중계한다",
+        "BswM shutdown target과 Mcu reset type 확장은 ECU 통합 설정에 포함해야 한다"
+      ]
+    }
+  ]
+}

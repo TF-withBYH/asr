@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "BswM ↔ NvM 상호작용",
+    "locale": "ko",
+    "output": ".archify/diagrams-bswm-nvm-20261204-231605/bswm-nvm-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "BSW 서비스"
+        },
+        "database": {
+          "label": "NvM · 메모리 스택"
+        },
+        "external": {
+          "label": "Flash / EEPROM"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "bswm",
+      "type": "backend",
+      "label": "BswM",
+      "sublabel": "Mode Arbitration + Mode Control",
+      "tag": "partition당 1개",
+      "emphasis": true,
+      "pos": [
+        40,
+        100
+      ],
+      "size": [
+        240,
+        86
+      ],
+      "explanation": "NvM job 상태를 rule 입력으로 사용하고, startup/shutdown 시점에 NvM_ReadAll/NvM_WriteAll을 호출해 NvM job을 시작한다."
+    },
+    {
+      "id": "nvm",
+      "type": "database",
+      "label": "NvM",
+      "sublabel": "block / multi-block job",
+      "tag": "NvMCommon",
+      "emphasis": true,
+      "pos": [
+        560,
+        100
+      ],
+      "size": [
+        200,
+        86
+      ],
+      "explanation": "NVRAM 블록과 multi-block job(ReadAll/WriteAll)을 관리한다. job 수락 시 PENDING, 완료/취소 시 결과를 BswM_NvM_CurrentJobMode()로 통지한다."
+    },
+    {
+      "id": "ecum",
+      "type": "backend",
+      "label": "EcuM",
+      "sublabel": "startup · shutdown",
+      "pos": [
+        40,
+        280
+      ],
+      "size": [
+        180,
+        64
+      ],
+      "explanation": "ECU 상태를 관리하며 STARTUP/POST_RUN 상태를 BswM에 통지한다. BswM은 이 상태를 NvM job 시작 시점의 조건으로 사용한다."
+    },
+    {
+      "id": "memif",
+      "type": "database",
+      "label": "MemIf · Fee / Ea",
+      "sublabel": "memory abstraction",
+      "tag": "Fls / Eep",
+      "pos": [
+        560,
+        280
+      ],
+      "size": [
+        200,
+        64
+      ],
+      "explanation": "NvM의 read/write 요청을 하위 Flash/EEPROM 드라이버로 전달한다. 실제 job 완료 시점은 Fee/Ea 구성에 따라 달라진다."
+    },
+    {
+      "id": "flash",
+      "type": "external",
+      "label": "Flash / EEPROM",
+      "sublabel": "non-volatile media",
+      "pos": [
+        580,
+        410
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "explanation": "데이터가 실제로 저장되는 비휘발성 매체."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Memory Stack",
+      "wraps": [
+        "nvm",
+        "memif"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "nvm-status",
+      "from": "nvm",
+      "to": "bswm",
+      "label": "[IND] NvM job / block status",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "top"
+    },
+    {
+      "id": "bswm-job",
+      "from": "bswm",
+      "to": "nvm",
+      "label": "[API] NvM_ReadAll / NvM_WriteAll",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight"
+    },
+    {
+      "id": "ecum-state",
+      "from": "ecum",
+      "to": "bswm",
+      "label": "[IND] EcuM state",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "nvm-memif",
+      "from": "nvm",
+      "to": "memif",
+      "label": "[API] MemIf_Read / MemIf_Write",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "memif-flash",
+      "from": "memif",
+      "to": "flash",
+      "label": "[SW] Fls / Eep access",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "NvM → BswM (상태 표시)",
+      "items": [
+        "BswM_NvM_CurrentJobMode(MultiBlockRequest, CurrentJobMode) — ReadAll/WriteAll/FirstInitAll/ValidateAll/CancelWriteAll의 시작(PENDING)과 완료·취소 결과",
+        "BswM_NvM_CurrentBlockMode(Block, CurrentBlockMode) — 단일 블록의 pending/결과",
+        "NvMBswMMultiBlockJobStatusInformation = true (기본값)일 때 multi-block 상태를 통지",
+        "NvMBswMBlockStatusInformation = false (기본값)이므로 블록별 통지는 명시적으로 켜야 한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "BswM → NvM (job 시작)",
+      "items": [
+        "NvM_ReadAll — startup 시 RAM 블록 초기화, BswM이 호출하도록 규정 (NvM SWS)",
+        "NvM_WriteAll — shutdown의 기본 절차, BswM이 호출 (SWS_NvM_00092 hint)",
+        "BswM 4.4에는 NvM job 전용 action container가 없어 BswMUserCallout으로 호출하는 구성이 일반적",
+        "그 밖의 multi-block 서비스: NvM_CancelWriteAll, NvM_ValidateAll, NvM_FirstInitAll"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "결과와 규칙 연결",
+      "items": [
+        "결과 값: NVM_REQ_PENDING → NVM_REQ_OK / NVM_REQ_NOT_OK / NVM_REQ_INTEGRITY_FAILED / NVM_REQ_BLOCK_SKIPPED / NVM_REQ_CANCELED 등",
+        "BswM rule이 NVM_REQ_OK를 확인한 뒤 RUN 진행 또는 shutdown target 선택을 결정할 수 있다",
+        "폴링 구성에서는 NvM_GetErrorStatus(block ID 0)로 전역 상태를 확인한다",
+        "NvMBswM*StatusInformation = true이면 NvM은 구성된 multiblock callback을 호출하지 않는다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, NvM SWS 4.4.0",
+        "config flag 기본값과 BswM action 구성은 ECU Extract에 따라 달라진다",
+        "SWC와 Dcm도 NvM 블록에 접근하지만, 이 그림은 BswM 경로에 집중하기 위해 생략했다",
+        "Fee/Ea job 완료 시점과 MemIf 구성에 따라 ReadAll/WriteAll 지연이 달라진다"
+      ]
+    }
+  ]
+}

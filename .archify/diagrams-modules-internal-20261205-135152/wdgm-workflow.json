@@ -1,0 +1,241 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "WdgM 감시 사이클",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/wdgm-workflow.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "WdgM 처리 단계"
+        },
+        "security": {
+          "label": "실패 · 정지 결과"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "input",
+      "label": "Checkpoint · 갱신"
+    },
+    {
+      "id": "status",
+      "label": "상태 계산"
+    },
+    {
+      "id": "normal",
+      "label": "정상 경로"
+    },
+    {
+      "id": "exception",
+      "label": "실패 · 정지",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "report",
+      "label": "보고",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "evaluate",
+      "label": "감시 · 상태",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "react",
+      "label": "반응",
+      "fromCol": 5,
+      "toCol": 5
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cp",
+      "lane": "input",
+      "col": 0,
+      "type": "backend",
+      "icon": "start",
+      "label": "WdgM_CheckpointReached()",
+      "sublabel": "SE, CP",
+      "width": 170
+    },
+    {
+      "id": "update",
+      "lane": "input",
+      "col": 1,
+      "type": "backend",
+      "icon": "active",
+      "label": "감시 갱신",
+      "sublabel": "Alive · Deadline · Logical",
+      "width": 170
+    },
+    {
+      "id": "failed",
+      "lane": "status",
+      "col": 2,
+      "type": "backend",
+      "icon": "decision",
+      "label": "감시 실패?",
+      "sublabel": "margin / deadline / 순서",
+      "width": 150
+    },
+    {
+      "id": "local",
+      "lane": "status",
+      "col": 3,
+      "type": "backend",
+      "icon": "waiting",
+      "label": "Local Status",
+      "sublabel": "FAILED / EXPIRED",
+      "width": 150
+    },
+    {
+      "id": "global",
+      "lane": "status",
+      "col": 4,
+      "type": "backend",
+      "icon": "waiting",
+      "label": "Global Status",
+      "sublabel": "FAILED / EXPIRED",
+      "width": 150
+    },
+    {
+      "id": "stopped",
+      "lane": "status",
+      "col": 5,
+      "type": "backend",
+      "icon": "decision",
+      "label": "STOPPED?",
+      "sublabel": "tolerance 소진",
+      "width": 140
+    },
+    {
+      "id": "normal",
+      "lane": "normal",
+      "col": 2,
+      "type": "backend",
+      "icon": "success",
+      "label": "계속 감시",
+      "sublabel": "status OK",
+      "width": 140
+    },
+    {
+      "id": "expired",
+      "lane": "exception",
+      "col": 4,
+      "type": "security",
+      "icon": "failure",
+      "label": "EXPIRED 유지",
+      "sublabel": "tolerance 대기",
+      "width": 150
+    },
+    {
+      "id": "stop",
+      "lane": "exception",
+      "col": 5,
+      "type": "security",
+      "icon": "stop",
+      "label": "Trigger 0 · Reset",
+      "sublabel": "Dem · partition reset",
+      "width": 170
+    }
+  ],
+  "edges": [
+    {
+      "id": "cp-update",
+      "from": "cp",
+      "to": "update",
+      "variant": "default"
+    },
+    {
+      "id": "update-failed",
+      "from": "update",
+      "to": "failed",
+      "variant": "default"
+    },
+    {
+      "id": "ok",
+      "from": "failed",
+      "to": "normal",
+      "label": "정상",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fail",
+      "from": "failed",
+      "to": "local",
+      "label": "실패",
+      "variant": "emphasis"
+    },
+    {
+      "id": "local-global",
+      "from": "local",
+      "to": "global",
+      "variant": "default"
+    },
+    {
+      "id": "global-stopped",
+      "from": "global",
+      "to": "stopped",
+      "variant": "default"
+    },
+    {
+      "id": "not-stopped",
+      "from": "stopped",
+      "to": "expired",
+      "label": "아니오",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "id": "stopped-react",
+      "from": "stopped",
+      "to": "stop",
+      "label": "예",
+      "variant": "emphasis",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "감시 계산",
+      "items": [
+        "CheckpointReached는 Alive counter, Deadline 시간, Logical transition을 한 번에 갱신한다.",
+        "Alive는 MainFunction에서 reference cycle 단위로 평가한다.",
+        "Deadline/Logical 실패는 tolerance 없이 즉시 EXPIRED다.",
+        "Alive 실패는 WdgMFailedAliveSupervisionRefCycleTol만큼 회복 기회가 있다."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "상태와 반응",
+      "items": [
+        "FAILED는 회복 가능한 alive 실패 상태다.",
+        "EXPIRED는 감시 실패가 확정된 상태다.",
+        "STOPPED가 되면 trigger condition을 0으로 설정해 watchdog reset을 유도한다.",
+        "설정에 따라 Dem 보고, Mcu_PerformReset(), partition reset 요청이 함께 발생한다."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, WdgM SWS 4.4.0.",
+        "WdgMImmediateReset이 TRUE면 STOPPED 시 즉시 reset한다.",
+        "partition reset은 BswM_WdgM_RequestPartitionReset()으로 요청한다.",
+        "mode 전환 시 감시 항목과 tolerance가 달라질 수 있다."
+      ]
+    }
+  ]
+}

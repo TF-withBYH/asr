@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ComM 내부 구조",
+    "locale": "ko",
+    "output": ".archify/diagrams-modules-internal-20261205-135152/comm-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "ComM 처리 · 상태 머신"
+        },
+        "database": {
+          "label": "제한 · 설정 상태"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "users",
+      "type": "backend",
+      "label": "User Requests",
+      "sublabel": "SWC · Dcm · BswM",
+      "pos": [
+        40,
+        70
+      ],
+      "size": [
+        190,
+        64
+      ],
+      "explanation": "ComM User별 FULL/NO 요청을 수집한다. 한 user가 여러 channel에 매핑될 수 있다."
+    },
+    {
+      "id": "inhibit",
+      "type": "database",
+      "label": "Inhibition · Limitation",
+      "sublabel": "ComMNoWakeup · ComMNoCom",
+      "pos": [
+        40,
+        210
+      ],
+      "size": [
+        190,
+        70
+      ],
+      "explanation": "wakeup 억제와 FULL 진입 제한 상태. 요청을 버리지 않고 보관했다가 해제 시 반영한다."
+    },
+    {
+      "id": "channel",
+      "type": "backend",
+      "label": "Channel State Machine",
+      "sublabel": "NO / SILENT / FULL",
+      "tag": "channel당 1개",
+      "emphasis": true,
+      "pos": [
+        370,
+        120
+      ],
+      "size": [
+        250,
+        90
+      ],
+      "explanation": "사용자 요청과 허가 상태를 중재해 채널의 main/sub-state를 전이시킨다."
+    },
+    {
+      "id": "bus",
+      "type": "backend",
+      "label": "BusSM 요청",
+      "sublabel": "CanSM · LinSM · FrSM · EthSM",
+      "pos": [
+        720,
+        50
+      ],
+      "size": [
+        200,
+        64
+      ],
+      "explanation": "Bus State Manager에 통신 모드를 요청하고 실제 버스 mode indication을 받는다."
+    },
+    {
+      "id": "nm",
+      "type": "backend",
+      "label": "Nm 연동",
+      "sublabel": "NetworkRequest / Release",
+      "pos": [
+        720,
+        180
+      ],
+      "size": [
+        200,
+        64
+      ],
+      "explanation": "AUTOSAR NM과 network request/release 및 prepare/bus sleep 상태를 주고받는다."
+    },
+    {
+      "id": "pnc",
+      "type": "backend",
+      "label": "PNC State Machine",
+      "sublabel": "REQUESTED · READY_SLEEP",
+      "pos": [
+        40,
+        350
+      ],
+      "size": [
+        200,
+        70
+      ],
+      "explanation": "Partial Network Cluster 단위 상태를 관리한다. PNC 요청은 채널에 대한 user 요청처럼 취급된다."
+    },
+    {
+      "id": "notify",
+      "type": "backend",
+      "label": "Mode Notification",
+      "sublabel": "BswM · RTE 전달",
+      "pos": [
+        370,
+        300
+      ],
+      "size": [
+        230,
+        64
+      ],
+      "explanation": "채널 mode 변화를 BswM_ComM_CurrentMode()와 RTE mode switch로 전달한다."
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "ComM (channel · PNC 단위 상태 머신)",
+      "wraps": [
+        "users",
+        "inhibit",
+        "channel",
+        "bus",
+        "nm",
+        "pnc",
+        "notify"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "users-channel",
+      "from": "users",
+      "to": "channel",
+      "label": "사용자 요청"
+    },
+    {
+      "id": "inhibit-channel",
+      "from": "inhibit",
+      "to": "channel",
+      "label": "FULL 제한"
+    },
+    {
+      "id": "channel-bus",
+      "from": "channel",
+      "to": "bus",
+      "label": "mode 요청"
+    },
+    {
+      "id": "bus-channel",
+      "from": "bus",
+      "to": "channel",
+      "label": "실제 mode",
+      "variant": "dashed"
+    },
+    {
+      "id": "channel-nm",
+      "from": "channel",
+      "to": "nm",
+      "label": "Nm 요청"
+    },
+    {
+      "id": "nm-channel",
+      "from": "nm",
+      "to": "channel",
+      "label": "Nm 상태",
+      "variant": "dashed"
+    },
+    {
+      "id": "pnc-channel",
+      "from": "pnc",
+      "to": "channel",
+      "label": "PNC 요청",
+      "variant": "dashed"
+    },
+    {
+      "id": "channel-notify",
+      "from": "channel",
+      "to": "notify",
+      "label": "mode 변화"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Channel 상태",
+      "items": [
+        "COMM_NO_COMMUNICATION — 송수신 OFF, 요청 없음 또는 허가 대기",
+        "COMM_SILENT_COMMUNICATION — 송신 OFF / 수신 ON, 종료 동기화용",
+        "COMM_FULL_COMMUNICATION — 송수신 ON, NETWORK_REQUESTED / READY_SLEEP sub-state",
+        "SILENT는 사용자가 요청할 수 없고 내부 전이로만 진입한다"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "중재 규칙",
+      "items": [
+        "ComM_CommunicationAllowed가 FALSE면 FULL 요청은 REQUEST_PENDING에 머문다",
+        "ComM_LimitChannelToNoComMode / LimitECUToNoComMode는 FULL 진입을 제한한다",
+        "Dcm active diagnostic은 inhibition을 일시적으로 무효화한다",
+        "한 user가 여러 channel에 매핑되면 가장 낮은 mode가 최대 mode가 된다"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "PNC",
+      "items": [
+        "PNC는 channel과 1:1이 아니며 하나의 PNC가 여러 channel을 깨울 수 있다",
+        "PNC 상태는 EIRA/ERA bit vector로 NM을 통해 전파된다",
+        "PNC 요청은 채널에 대한 user 요청처럼 처리된다",
+        "PDU group 제어는 ComM이 아니라 BswM action이 담당한다"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "버전·구현 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, ComM SWS 4.4.0",
+        "Nm variant(FULL/PASSIVE/LIGHT/LINSLAVE/NONE)에 따라 전이와 동기화가 달라진다",
+        "ComM_MainFunction_<Channel>에서 주기 처리가 일어난다",
+        "ComM_DeInit은 모든 channel이 NO_COMMUNICATION + NO_PENDING일 때만 가능하다"
+      ]
+    }
+  ]
+}

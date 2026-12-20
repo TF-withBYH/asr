@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "NvM job 핸드셰이크: ReadAll → WriteAll",
+    "locale": "ko",
+    "output": ".archify/diagrams-bswm-nvm-20261204-231605/bswm-nvm-sequence.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    { "id": "ecum", "type": "backend", "label": "EcuM", "sublabel": "startup · shutdown" },
+    { "id": "bswm", "type": "backend", "label": "BswM", "sublabel": "rules + actions", "emphasis": true },
+    { "id": "nvm", "type": "database", "label": "NvM", "sublabel": "block jobs", "emphasis": true },
+    { "id": "memif", "type": "database", "label": "MemIf", "sublabel": "Fee / Ea" }
+  ],
+  "segments": [
+    { "from": 150, "to": 365, "label": "STARTUP — NvM_ReadAll" },
+    { "from": 375, "to": 660, "label": "SHUTDOWN — NvM_WriteAll" }
+  ],
+  "messages": [
+    {
+      "id": "startup-state",
+      "from": "ecum",
+      "to": "bswm",
+      "y": 160,
+      "label": "[IND] BswM_EcuM_CurrentState(STARTUP)",
+      "variant": "default"
+    },
+    {
+      "id": "read-all",
+      "from": "bswm",
+      "to": "nvm",
+      "y": 195,
+      "label": "[API] NvM_ReadAll()",
+      "variant": "emphasis",
+      "note": "BswM이 호출 (NvM SWS)"
+    },
+    {
+      "id": "read-all-pending",
+      "from": "nvm",
+      "to": "bswm",
+      "y": 245,
+      "label": "[IND] CurrentJobMode(ReadAll, PENDING)",
+      "variant": "default"
+    },
+    {
+      "id": "memif-read",
+      "from": "nvm",
+      "to": "memif",
+      "y": 280,
+      "label": "[API] MemIf_Read()",
+      "variant": "default"
+    },
+    {
+      "id": "memif-read-done",
+      "from": "memif",
+      "to": "nvm",
+      "y": 315,
+      "label": "[IND] block read done",
+      "variant": "dashed"
+    },
+    {
+      "id": "read-all-ok",
+      "from": "nvm",
+      "to": "bswm",
+      "y": 350,
+      "label": "[IND] CurrentJobMode(ReadAll, OK)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "post-run-state",
+      "from": "ecum",
+      "to": "bswm",
+      "y": 410,
+      "label": "[IND] BswM_EcuM_CurrentState(APP_POST_RUN)",
+      "variant": "default"
+    },
+    {
+      "id": "write-all",
+      "from": "bswm",
+      "to": "nvm",
+      "y": 445,
+      "label": "[API] NvM_WriteAll()",
+      "variant": "emphasis",
+      "note": "NvM_WriteAll도 BswM이 호출"
+    },
+    {
+      "id": "write-all-pending",
+      "from": "nvm",
+      "to": "bswm",
+      "y": 495,
+      "label": "[IND] CurrentJobMode(WriteAll, PENDING)",
+      "variant": "default"
+    },
+    {
+      "id": "memif-write",
+      "from": "nvm",
+      "to": "memif",
+      "y": 530,
+      "label": "[API] MemIf_Write()",
+      "variant": "default"
+    },
+    {
+      "id": "memif-write-done",
+      "from": "memif",
+      "to": "nvm",
+      "y": 565,
+      "label": "[IND] write done",
+      "variant": "dashed"
+    },
+    {
+      "id": "write-all-ok",
+      "from": "nvm",
+      "to": "bswm",
+      "y": 600,
+      "label": "[IND] CurrentJobMode(WriteAll, OK)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "shutdown-target",
+      "from": "bswm",
+      "to": "ecum",
+      "y": 640,
+      "label": "[API] EcuM_SelectShutdownTarget(SLEEP)",
+      "variant": "default"
+    }
+  ],
+  "activations": [
+    { "participant": "bswm", "from": 155, "to": 660, "type": "backend" },
+    { "participant": "nvm", "from": 190, "to": 655, "type": "database" },
+    { "participant": "memif", "from": 275, "to": 320, "type": "database" },
+    { "participant": "memif", "from": 525, "to": 570, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "핸드셰이크 요점",
+      "items": [
+        "BswM이 NvM_ReadAll을 시작하고, NvM이 PENDING → OK를 통지한다.",
+        "종료 시 BswM이 NvM_WriteAll을 시작하고, 결과가 OK일 때 shutdown 절차를 진행한다.",
+        "NvM job은 비동기이므로 BswM은 통지 또는 폴링으로 완료를 기다린다.",
+        "실제 블록 처리 시간은 Fee/Ea와 Flash 드라이버 속도에 좌우된다."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "통지와 구성",
+      "items": [
+        "BswM_NvM_CurrentJobMode(서비스, 결과)는 multi-block job 상태를 알린다.",
+        "BswM_NvM_CurrentBlockMode(블록, 결과)는 블록별 상태를 알린다.",
+        "NvMBswMMultiBlockJobStatusInformation 기본값은 true다.",
+        "NvMBswMBlockStatusInformation 기본값은 false이므로 블록별 통지는 선택이다."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "구현·버전 의존 (가정 주의)",
+      "items": [
+        "기준: AUTOSAR Classic 4.4.0, NvM SWS 4.4.0.",
+        "BswM 4.4에는 NvM job 전용 action container가 없어 BswMUserCallout 구성이 일반적이다.",
+        "폴링 구성에서는 BswM이 NvM_GetErrorStatus(0)으로 전역 상태를 확인한다 (그림에는 콜백 경로만 표시).",
+        "STARTUP/POST_RUN 시점과 실제 action list 순서는 ECU Extract에 따라 다르다."
+      ]
+    }
+  ]
+}
