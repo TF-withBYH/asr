@@ -167,7 +167,7 @@
 9. Application SWC는 언제 결과를 읽나?
 10. Shutdown target `HWTEST_OFF`와 `HWTEST_RESET`의 차이는?
 
-**산출물:** `06_Diagrams/02_startup_sequence.md`, `03_shutdown_sequence.md` 직접 그리기
+**산출물:** `06_Diagrams/S4_StartupShutdown_startup_sequence.md`, `S4_StartupShutdown_shutdown_sequence.md` 직접 그리기
 
 ---
 

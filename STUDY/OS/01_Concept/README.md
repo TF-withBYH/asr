@@ -4,10 +4,10 @@
 > - [`AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf`](AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf) — **주 개념 문서**
 > - [`AUTOSAR_EXP_InterruptHandlingExplanation.pdf`](AUTOSAR_EXP_InterruptHandlingExplanation.pdf) — **인터럽트/ISR** (22p, Ch1~8)
 >
-> 심화 개념: [`Core_and_Partition.md`](Core_and_Partition.md) — **Core / OS-Application / Partition** 관계,
+> 심화 개념: [`S4_MultiCore_Core_and_Partition.md`](S4_MultiCore_Core_and_Partition.md) — **Core / OS-Application / Partition** 관계,
 > 코어 배치·cross-core 규칙·partition restart·경계별 통신(IOC) 정리
-> OS Entity 목록: [`OS_Entities.md`](OS_Entities.md) — Task/ISR/Event/Resource/Counter/Alarm/ScheduleTable/OS-Application/IOC 등 전체 목록
-> Trusted/Non-trusted 심화: [`Trusted_NonTrusted.md`](Trusted_NonTrusted.md) — 신뢰 등급 비교, TrustedFunction(`CallTrustedFunction`), RTE Trusted Partition
+> OS Entity 목록: [`S1_Core_OS_Entities.md`](S1_Core_OS_Entities.md) — Task/ISR/Event/Resource/Counter/Alarm/ScheduleTable/OS-Application/IOC 등 전체 목록
+> Trusted/Non-trusted 심화: [`S3_Protection_Trusted_NonTrusted.md`](S3_Protection_Trusted_NonTrusted.md) — 신뢰 등급 비교, TrustedFunction(`CallTrustedFunction`), RTE Trusted Partition
 
 ---
 
@@ -112,7 +112,7 @@
 > timing 기반 critical section 설정을 하기 어렵다고 언급한다.
 >
 > 여기서 말하는 **BSW Scheduler가 SWS RTE의 SchM**이다. SWS RTE 기준 연계 읽기는
-> [`../04_Related_Modules/RTE_Companion.md`](../04_Related_Modules/RTE_Companion.md) 참고.
+> [`../04_Related_Modules/Sx_연계_RTE_Companion.md`](../04_Related_Modules/Sx_연계_RTE_Companion.md) 참고.
 
 ### 4.4 Cat1 동작 흐름 (Ch6.1, p11~12)
 
@@ -240,14 +240,14 @@
 ## 5. 그림으로 정리
 
 - `../06_Diagrams/README.md` — 전체 구조
-- `../06_Diagrams/01_task_states.md` — Task 상태/스케줄링, ISR 개요
-- `../06_Diagrams/02_schedule_table.md` — Schedule Table
-- `../06_Diagrams/03_protection.md` — OS-Application/보호
-- `../06_Diagrams/04_multicore_ioc.md` — 멀티코어/IOC
-- `../06_Diagrams/05_interrupt_flow.md` — Cat1/Cat2 interrupt 흐름, 모듈별 책임, critical section
-- [`Core_and_Partition.md`](Core_and_Partition.md) — Core ↔ OS-Application ↔ Partition 관계, cross-core 규칙, partition restart, IOC 경계
-- [`OS_Entities.md`](OS_Entities.md) — OS Entity 전체 목록(객체/구조/설정 컨테이너), 소유·권한·설정·API 매핑
-- [`Trusted_NonTrusted.md`](Trusted_NonTrusted.md) — Trusted/Non-trusted OS-Application, `CallTrustedFunction`, RTE Trusted Partition
+- `../06_Diagrams/S1_Core_task_states.md` — Task 상태/스케줄링, ISR 개요
+- `../06_Diagrams/S2_Timing_schedule_table.md` — Schedule Table
+- `../06_Diagrams/S3_Protection_protection.md` — OS-Application/보호
+- `../06_Diagrams/S4_MultiCore_multicore_ioc.md` — 멀티코어/IOC
+- `../06_Diagrams/S1_Core_interrupt_flow.md` — Cat1/Cat2 interrupt 흐름, 모듈별 책임, critical section
+- [`S4_MultiCore_Core_and_Partition.md`](S4_MultiCore_Core_and_Partition.md) — Core ↔ OS-Application ↔ Partition 관계, cross-core 규칙, partition restart, IOC 경계
+- [`S1_Core_OS_Entities.md`](S1_Core_OS_Entities.md) — OS Entity 전체 목록(객체/구조/설정 컨테이너), 소유·권한·설정·API 매핑
+- [`S3_Protection_Trusted_NonTrusted.md`](S3_Protection_Trusted_NonTrusted.md) — Trusted/Non-trusted OS-Application, `CallTrustedFunction`, RTE Trusted Partition
 
 ---
 
@@ -256,10 +256,10 @@
 - 요구사항: [`../02_Requirements/README.md`](../02_Requirements/README.md) → SRS Ch4 (p11~34)
 - 구현 스펙: [`../03_OS_Spec/README.md`](../03_OS_Spec/README.md) → SWS Ch7~11
 - 관련 모듈: [`../04_Related_Modules/README.md`](../04_Related_Modules/README.md)
-- RTE 연계 읽기: [`../04_Related_Modules/RTE_Companion.md`](../04_Related_Modules/RTE_Companion.md)
-- Core & Partition: [`Core_and_Partition.md`](Core_and_Partition.md)
-- OS Entity 목록: [`OS_Entities.md`](OS_Entities.md)
-- Trusted / Non-trusted: [`Trusted_NonTrusted.md`](Trusted_NonTrusted.md)
+- RTE 연계 읽기: [`../04_Related_Modules/Sx_연계_RTE_Companion.md`](../04_Related_Modules/Sx_연계_RTE_Companion.md)
+- Core & Partition: [`S4_MultiCore_Core_and_Partition.md`](S4_MultiCore_Core_and_Partition.md)
+- OS Entity 목록: [`S1_Core_OS_Entities.md`](S1_Core_OS_Entities.md)
+- Trusted / Non-trusted: [`S3_Protection_Trusted_NonTrusted.md`](S3_Protection_Trusted_NonTrusted.md)
 - 치트시트: [`../99_Cheatsheet/README.md`](../99_Cheatsheet/README.md)
 - RTE 로드맵: [`../../RTE/00_ROADMAP.md`](../../RTE/00_ROADMAP.md)
 - EcuM 로드맵: [`../../EcuM/00_ROADMAP.md`](../../EcuM/00_ROADMAP.md)

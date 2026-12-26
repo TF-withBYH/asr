@@ -244,7 +244,7 @@ EcuM
 | `Rte_PartitionRestarting_<PID>()` | ProtectionHook (1회) | restart 가능한 partition이 재시작 중임을 통지 |
 | `Rte_RestartPartition_<PID>()` | 해당 partition의 `RestartTask` | RTE 초기 환경(initial values, modes, queued events, sequence counters) 복원 + 통신 재개 |
 
-> 상세 개념·OS 설정 매핑: [`../../OS/01_Concept/Core_and_Partition.md`](../../OS/01_Concept/Core_and_Partition.md)
+> 상세 개념·OS 설정 매핑: [`../../OS/01_Concept/S4_MultiCore_Core_and_Partition.md`](../../OS/01_Concept/S4_MultiCore_Core_and_Partition.md)
 
 ### 8.2 Trusted Partition / Trusted Function (inter-partition)
 
@@ -254,7 +254,7 @@ EcuM
 - 포인터 검증: untrusted partition이 composite/OUT/IN reference 파라미터를 trusted partition으로 넘길 때 RTE가 호출자 partition 소유 여부를 검사한다 (`SWS_Rte_02752/02753`, 4.3.4.6).
 - trusted function 실행 중 호출자 partition은 terminate/restart되지 않는다(다른 trusted partition이 원인이면 trusted function 반환 후 지연).
 
-> 상세: [`../../OS/01_Concept/Trusted_NonTrusted.md`](../../OS/01_Concept/Trusted_NonTrusted.md)
+> 상세: [`../../OS/01_Concept/S3_Protection_Trusted_NonTrusted.md`](../../OS/01_Concept/S3_Protection_Trusted_NonTrusted.md)
 
 ---
 
@@ -317,20 +317,22 @@ EcuM
 
 ## 11. 이 챕터에서 답할 것
 
-- [ ] RTE/VFB/SWC/BSW/OS/COM 관계
-- [ ] Contract/Generation phase
-- [ ] Port/Interface/Connector
-- [ ] Runnable category 1A/1B/2
-- [ ] RTEEvent 15종
-- [ ] Activation vs Wakeup
-- [ ] Runnable → Task mapping 규칙
-- [ ] S/R explicit/implicit, queued/unqueued
-- [ ] C/S sync/async, timeout, serialization
-- [ ] Mode machine/mode disabling/switch order
-- [ ] Trigger 4종/queue
-- [ ] RTE/SchM lifecycle
-- [ ] RTE/SchM API
-- [ ] RTE configuration container
+- [x] RTE/VFB/SWC/BSW/OS/COM 관계
+- [x] Contract/Generation phase
+- [x] Port/Interface/Connector
+- [x] Runnable category 1A/1B/2
+- [x] RTEEvent 15종
+- [x] Activation vs Wakeup
+- [x] Runnable → Task mapping 규칙
+- [x] S/R explicit/implicit, queued/unqueued
+- [x] C/S sync/async, timeout, serialization
+- [x] Mode machine/mode disabling/switch order
+- [x] Trigger 4종/queue
+- [x] RTE/SchM lifecycle
+- [x] RTE/SchM API
+- [x] RTE configuration container
+
+> 심화 노트: [`../05_Notes/README.md`](../05_Notes/README.md)
 
 ---
 
@@ -340,3 +342,4 @@ EcuM
 - 요구사항: [`../02_Requirements/README.md`](../02_Requirements/README.md)
 - 다이어그램: [`../06_Diagrams/README.md`](../06_Diagrams/README.md)
 - 치트시트: [`../99_Cheatsheet/README.md`](../99_Cheatsheet/README.md)
+- 심화 노트: [`../05_Notes/README.md`](../05_Notes/README.md)

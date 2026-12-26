@@ -70,11 +70,13 @@ sequenceDiagram
 
 | 파일 | 흐름 | 한 줄 요약 |
 |---|---|---|
-| [`01_architecture.md`](01_architecture.md) | SWC/port/RTE/BSW | 계층과 통신 |
-| [`02_generation.md`](02_generation.md) | Contract → Generation | RTE 생성 |
-| [`03_runnable_mapping.md`](03_runnable_mapping.md) | Runnable/RTEEvent/Task | 실행 모델 |
-| [`04_communication.md`](04_communication.md) | S/R, C/S | 통신 semantic |
-| [`05_mode_trigger.md`](05_mode_trigger.md) | Mode/Trigger | 상태 전환 |
+| [`S1_VFB_architecture.md`](S1_VFB_architecture.md) | SWC/port/RTE/BSW | 계층과 통신 |
+| [`S2_Generation_generation.md`](S2_Generation_generation.md) | Contract → Generation | RTE 생성 |
+| [`S3_Scheduling_runnable_mapping.md`](S3_Scheduling_runnable_mapping.md) | Runnable/RTEEvent/Task | 실행 모델 |
+| [`S4_Communication_communication.md`](S4_Communication_communication.md) | S/R, C/S | 통신 semantic |
+| [`S5_ModeTrigger_mode_trigger.md`](S5_ModeTrigger_mode_trigger.md) | Mode/Trigger | 상태 전환 |
+
+> 관련 심화 노트: [`../05_Notes/README.md`](../05_Notes/README.md) — 각 다이어그램 상단에 해당 노트 링크가 있습니다.
 
 ---
 

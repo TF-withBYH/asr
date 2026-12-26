@@ -105,7 +105,7 @@
 9. `EcuM_SetState()`는 누가 호출하나? (BswM)
 10. RTE는 언제 시작되고, SWC는 누가 시작하나?
 
-**산출물:** `06_Diagrams/01_startup_sequence.md`를 보고 빈 종이에 다시 그리기 +
+**산출물:** `06_Diagrams/S2_Startup_startup_sequence.md`를 보고 빈 종이에 다시 그리기 +
 "누가 → 누구에게 → 어떤 API" 표 만들기
 
 ---
@@ -155,7 +155,7 @@
 10. `EcuM_SetRelWakeupAlarm()` / `EcuM_SetAbsWakeupAlarm()` / `EcuM_AbortWakeupAlarm()`의 차이는?
 11. Sleep 중 alarm만 pending일 때 poll loop는 언제 끝나나?
 
-**산출물:** `06_Diagrams/02_shutdown_and_sleep.md`, `03_wakeup_validation.md`를 직접 다시 그리기 +
+**산출물:** `06_Diagrams/S4_SleepWakeup_shutdown_and_sleep.md`, `S4_SleepWakeup_wakeup_validation.md`를 직접 다시 그리기 +
 wakeup source 상태 전이표
 
 ---

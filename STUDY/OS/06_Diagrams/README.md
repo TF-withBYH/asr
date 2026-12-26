@@ -1,7 +1,10 @@
 # 06_Diagrams — OS 다이어그램
 
-Mermaid 문법이라 VS Code의 *Mermaid Chart* 확장이나 [mermaid.live](https://mermaid.live)에서 바로 렌더링됩니다.
+기존 다이어그램은 Mermaid 문법이라 VS Code의 *Mermaid Chart* 확장이나 [mermaid.live](https://mermaid.live)에서 바로 렌더링됩니다.
 **읽기만 하지 말고, 빈 종이에 직접 다시 그려보세요.**
+
+> **스케줄링 시나리오 43개**는 flowchart/sequence가 아니라 **CPU 실행 타임라인(Gantt) SVG/PNG**로 정리되어 있다.
+> → [`scheduling/S1_Core_scheduling_scenarios.html`](scheduling/S1_Core_scheduling_scenarios.html) (통합 뷰어) · [`scheduling/svg/`](scheduling/svg/) · [`scheduling/png/`](scheduling/png/) · [`../05_Notes/S1_Core_Scheduling_Scenarios.md`](../05_Notes/S1_Core_Scheduling_Scenarios.md)
 
 ---
 
@@ -113,7 +116,7 @@ flowchart LR
 ```
 
 > Core ↔ OS-Application ↔ Partition 관계, cross-core 호출 제약, partition restart 흐름:
-> [`../01_Concept/Core_and_Partition.md`](../01_Concept/Core_and_Partition.md)
+> [`../01_Concept/S4_MultiCore_Core_and_Partition.md`](../01_Concept/S4_MultiCore_Core_and_Partition.md)
 
 ---
 
@@ -121,11 +124,11 @@ flowchart LR
 
 | 파일 | 흐름 | 한 줄 요약 |
 |---|---|---|
-| [`01_task_states.md`](01_task_states.md) | Task 상태/스케줄링 | core OS |
-| [`02_schedule_table.md`](02_schedule_table.md) | Expiry point/동기화 | time-triggered |
-| [`03_protection.md`](03_protection.md) | OS-Application/보호/Hook | fault containment |
-| [`04_multicore_ioc.md`](04_multicore_ioc.md) | Core 기동/IOC | multi-core |
-| [`05_interrupt_flow.md`](05_interrupt_flow.md) | Cat1/Cat2 interrupt 흐름/설정/보호 | interrupt handling (EXP) |
+| [`S1_Core_task_states.md`](S1_Core_task_states.md) | Task 상태/스케줄링 | core OS |
+| [`S2_Timing_schedule_table.md`](S2_Timing_schedule_table.md) | Expiry point/동기화 | time-triggered |
+| [`S3_Protection_protection.md`](S3_Protection_protection.md) | OS-Application/보호/Hook | fault containment |
+| [`S4_MultiCore_multicore_ioc.md`](S4_MultiCore_multicore_ioc.md) | Core 기동/IOC | multi-core |
+| [`S1_Core_interrupt_flow.md`](S1_Core_interrupt_flow.md) | Cat1/Cat2 interrupt 흐름/설정/보호 | interrupt handling (EXP) |
 
 ---
 
@@ -139,3 +142,15 @@ flowchart LR
 6. 4-core 기동과 `ShutdownAllCores()`의 동기화 지점
 7. Cat1/Cat2 interrupt 요청→복귀 흐름과 OS 개입 지점
 8. Cat1 handler와 TASK 사이 critical section 보호 위치
+
+---
+
+## 7. 스케줄링 시나리오 타임라인 (Gantt)
+
+| 항목 | 내용 |
+|---|---|
+| 시나리오 노트 | [`../05_Notes/S1_Core_Scheduling_Scenarios.md`](../05_Notes/S1_Core_Scheduling_Scenarios.md) (43개) |
+| 통합 뷰어 | [`scheduling/S1_Core_scheduling_scenarios.html`](scheduling/S1_Core_scheduling_scenarios.html) — 카테고리 필터 |
+| SVG 원본 | `scheduling/svg/{T,R,E,I,M,P,C}-xx.svg` |
+| PNG 스냅샷 | `scheduling/png/{T,R,E,I,M,P,C}-xx.png` |
+| 데이터/생성 스크립트 | `scheduling/scenario_data.mjs` · `scheduling/render_timelines.mjs` |

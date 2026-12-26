@@ -9,12 +9,12 @@ Mermaid 문법이라 VS Code에 설치된 *Mermaid Chart* 확장이나 [mermaid.
 
 | 파일 (원본) | 흐름 | 한 줄 요약 | PNG | SVG |
 |---|---|---|---|---|
-| [`01_swec_request_fullcom.md`](01_swec_request_fullcom.md) | SWC → BswM → ComM → CAN | Full Communication 진입 전체 경로 | [PNG](png/01_swec_request_fullcom.png) | [SVG](svg/01_swec_request_fullcom.svg) |
-| [`02_ecu_startup_to_fullcom.md`](02_ecu_startup_to_fullcom.md) | 전원 인가 → EcuM → RTE → 통신 허용 | 기동 후 통신 가능 상태까지 | [1](png/02_ecu_startup_to_fullcom_1.png) · [2](png/02_ecu_startup_to_fullcom_2.png) | [1](svg/02_ecu_startup_to_fullcom_1.svg) · [2](svg/02_ecu_startup_to_fullcom_2.svg) |
-| [`03_comm_shutdown_to_sleep.md`](03_comm_shutdown_to_sleep.md) | 요청 해제 → ComM SILENT/NO → EcuM SLEEP | 네트워크 종료와 슬립 | [1](png/03_comm_shutdown_to_sleep_1.png) · [2](png/03_comm_shutdown_to_sleep_2.png) | [1](svg/03_comm_shutdown_to_sleep_1.svg) · [2](svg/03_comm_shutdown_to_sleep_2.svg) |
-| [`04_bswm_mode_switch_to_swc.md`](04_bswm_mode_switch_to_swc.md) | BswM → RTE → SWC | 모드 전환 통지 (on-entry/exit, ack) | [1](png/04_bswm_mode_switch_to_swc_1.png) · [2](png/04_bswm_mode_switch_to_swc_2.png) | [1](svg/04_bswm_mode_switch_to_swc_1.svg) · [2](svg/04_bswm_mode_switch_to_swc_2.svg) |
-| [`05_diag_session_and_pdu.md`](05_diag_session_and_pdu.md) | Tester → Dcm → BswM → PDU/ComM | 진단 세션·CommunicationControl | [1](png/05_diag_session_and_pdu_1.png) · [2](png/05_diag_session_and_pdu_2.png) | [1](svg/05_diag_session_and_pdu_1.svg) · [2](svg/05_diag_session_and_pdu_2.svg) |
-| [`06_pnc_activation.md`](06_pnc_activation.md) | PNC User → ComM → Nm → BswM | PNC 활성화/원격 전파 | [1](png/06_pnc_activation_1.png) · [2](png/06_pnc_activation_2.png) | [1](svg/06_pnc_activation_1.svg) · [2](svg/06_pnc_activation_2.svg) |
+| [`S2_Arbitration_swec_request_fullcom.md`](S2_Arbitration_swec_request_fullcom.md) | SWC → BswM → ComM → CAN | Full Communication 진입 전체 경로 | [PNG](png/01_swec_request_fullcom.png) | [SVG](svg/01_swec_request_fullcom.svg) |
+| [`S3_EcuM_ecu_startup_to_fullcom.md`](S3_EcuM_ecu_startup_to_fullcom.md) | 전원 인가 → EcuM → RTE → 통신 허용 | 기동 후 통신 가능 상태까지 | [1](png/02_ecu_startup_to_fullcom_1.png) · [2](png/02_ecu_startup_to_fullcom_2.png) | [1](svg/02_ecu_startup_to_fullcom_1.svg) · [2](svg/02_ecu_startup_to_fullcom_2.svg) |
+| [`S4_ComM_comm_shutdown_to_sleep.md`](S4_ComM_comm_shutdown_to_sleep.md) | 요청 해제 → ComM SILENT/NO → EcuM SLEEP | 네트워크 종료와 슬립 | [1](png/03_comm_shutdown_to_sleep_1.png) · [2](png/03_comm_shutdown_to_sleep_2.png) | [1](svg/03_comm_shutdown_to_sleep_1.svg) · [2](svg/03_comm_shutdown_to_sleep_2.svg) |
+| [`S5_Integration_bswm_mode_switch_to_swc.md`](S5_Integration_bswm_mode_switch_to_swc.md) | BswM → RTE → SWC | 모드 전환 통지 (on-entry/exit, ack) | [1](png/04_bswm_mode_switch_to_swc_1.png) · [2](png/04_bswm_mode_switch_to_swc_2.png) | [1](svg/04_bswm_mode_switch_to_swc_1.svg) · [2](svg/04_bswm_mode_switch_to_swc_2.svg) |
+| [`S5_Integration_diag_session_and_pdu.md`](S5_Integration_diag_session_and_pdu.md) | Tester → Dcm → BswM → PDU/ComM | 진단 세션·CommunicationControl | [1](png/05_diag_session_and_pdu_1.png) · [2](png/05_diag_session_and_pdu_2.png) | [1](svg/05_diag_session_and_pdu_1.svg) · [2](svg/05_diag_session_and_pdu_2.svg) |
+| [`S4_ComM_pnc_activation.md`](S4_ComM_pnc_activation.md) | PNC User → ComM → Nm → BswM | PNC 활성화/원격 전파 | [1](png/06_pnc_activation_1.png) · [2](png/06_pnc_activation_2.png) | [1](svg/06_pnc_activation_1.svg) · [2](svg/06_pnc_activation_2.svg) |
 
 > `README.md`와 각 `.md`가 원본입니다. `png/`, `svg/`는 렌더링 스냅샷이므로, 내용을 수정하면 다시 내보내세요.
 

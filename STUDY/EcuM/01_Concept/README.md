@@ -46,9 +46,9 @@
 ## 4. 그림으로 정리
 
 - `../06_Diagrams/README.md` — phase 개요
-- `../06_Diagrams/01_startup_sequence.md`
-- `../06_Diagrams/02_shutdown_and_sleep.md`
-- `../06_Diagrams/03_wakeup_validation.md`
+- `../06_Diagrams/S2_Startup_startup_sequence.md`
+- `../06_Diagrams/S4_SleepWakeup_shutdown_and_sleep.md`
+- `../06_Diagrams/S4_SleepWakeup_wakeup_validation.md`
 
 ---
 

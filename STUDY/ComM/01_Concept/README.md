@@ -44,9 +44,9 @@
 ## 4. 그림으로 정리
 
 - `../06_Diagrams/README.md` — User/Channel/BusSM/Nm 구조
-- `../06_Diagrams/01_user_request_to_fullcom.md`
-- `../06_Diagrams/02_network_shutdown.md`
-- `../06_Diagrams/03_pnc_activation.md`
+- `../06_Diagrams/S2_Channel_user_request_to_fullcom.md`
+- `../06_Diagrams/S3_NetworkMgmt_network_shutdown.md`
+- `../06_Diagrams/S4_PNC_pnc_activation.md`
 
 ---
 

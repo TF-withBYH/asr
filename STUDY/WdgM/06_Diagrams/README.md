@@ -100,9 +100,9 @@ stateDiagram-v2
 
 | 파일 | 흐름 | 한 줄 요약 |
 |---|---|---|
-| [`01_supervision_cycle.md`](01_supervision_cycle.md) | Checkpoint → MainFunction → trigger | 감시 주기 |
-| [`02_alive_deadline_logical.md`](02_alive_deadline_logical.md) | Alive / Deadline / Logical 비교 | 3종 감시 |
-| [`03_failure_to_reset.md`](03_failure_to_reset.md) | local 실패 → global → reset | 실패 반응 |
+| [`S3_Alive_supervision_cycle.md`](S3_Alive_supervision_cycle.md) | Checkpoint → MainFunction → trigger | 감시 주기 |
+| [`S4_DeadlineLogical_alive_deadline_logical.md`](S4_DeadlineLogical_alive_deadline_logical.md) | Alive / Deadline / Logical 비교 | 3종 감시 |
+| [`S5_FailureAPI_failure_to_reset.md`](S5_FailureAPI_failure_to_reset.md) | local 실패 → global → reset | 실패 반응 |
 
 ---
 

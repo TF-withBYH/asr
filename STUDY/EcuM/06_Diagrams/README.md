@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | 파일 | 흐름 | 한 줄 요약 |
 |---|---|---|
-| [`01_startup_sequence.md`](01_startup_sequence.md) | reset → EcuM_Init → StartOS → EcuM_StartupTwo → BswM | 기동 |
-| [`02_shutdown_and_sleep.md`](02_shutdown_and_sleep.md) | RUN release → POST_RUN → target → Off/Sleep | 종료와 슬립 |
-| [`03_wakeup_validation.md`](03_wakeup_validation.md) | wakeup event → pending → validation → restart | 깨어남 검증 |
+| [`S2_Startup_startup_sequence.md`](S2_Startup_startup_sequence.md) | reset → EcuM_Init → StartOS → EcuM_StartupTwo → BswM | 기동 |
+| [`S4_SleepWakeup_shutdown_and_sleep.md`](S4_SleepWakeup_shutdown_and_sleep.md) | RUN release → POST_RUN → target → Off/Sleep | 종료와 슬립 |
+| [`S4_SleepWakeup_wakeup_validation.md`](S4_SleepWakeup_wakeup_validation.md) | wakeup event → pending → validation → restart | 깨어남 검증 |
 
 ---
 

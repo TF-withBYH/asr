@@ -111,7 +111,7 @@
 12. `ComM_RequestComMode()`에서 `COMM_E_MODE_LIMITATION`은 언제 반환되나?
 
 **산출물:** 상태 전이표 `상태 | 트리거 | 조건 | 다음 상태 | 호출 API` +
-`06_Diagrams/01_user_request_to_fullcom.md` 직접 그리기
+`06_Diagrams/S2_Channel_user_request_to_fullcom.md` 직접 그리기
 
 ---
 
@@ -138,7 +138,7 @@
 11. LIGHT variant에서 `ComMNmLightTimeout`은 무엇인가?
 12. `ComM_BusSM_BusSleepMode()`는 어떤 경우에만 쓰나? (LIN slave)
 
-**산출물:** `06_Diagrams/02_network_shutdown.md` + variant 비교표
+**산출물:** `06_Diagrams/S3_NetworkMgmt_network_shutdown.md` + variant 비교표
 
 ---
 
@@ -164,7 +164,7 @@
 11. `ComMPncPrepareSleepTimer`는 무엇인가?
 12. PNC와 I-PDU group의 관계는? (누가 PDU group을 켜나: BswM)
 
-**산출물:** `06_Diagrams/03_pnc_activation.md` + PNC 상태 전이표
+**산출물:** `06_Diagrams/S4_PNC_pnc_activation.md` + PNC 상태 전이표
 
 ---
 

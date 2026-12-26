@@ -94,9 +94,9 @@ stateDiagram-v2
 
 | 파일 | 흐름 | 한 줄 요약 |
 |---|---|---|
-| [`01_user_request_to_fullcom.md`](01_user_request_to_fullcom.md) | SWC → ComM → BusSM → Nm → CAN | FULL 통신 진입 |
-| [`02_network_shutdown.md`](02_network_shutdown.md) | request release → READY_SLEEP → SILENT → NO | 네트워크 종료 |
-| [`03_pnc_activation.md`](03_pnc_activation.md) | PNC user → PNC state → channel → EIRA/ERA → BswM | PNC 활성화 |
+| [`S2_Channel_user_request_to_fullcom.md`](S2_Channel_user_request_to_fullcom.md) | SWC → ComM → BusSM → Nm → CAN | FULL 통신 진입 |
+| [`S3_NetworkMgmt_network_shutdown.md`](S3_NetworkMgmt_network_shutdown.md) | request release → READY_SLEEP → SILENT → NO | 네트워크 종료 |
+| [`S4_PNC_pnc_activation.md`](S4_PNC_pnc_activation.md) | PNC user → PNC state → channel → EIRA/ERA → BswM | PNC 활성화 |
 
 ---
 

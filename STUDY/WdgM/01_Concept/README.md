@@ -51,9 +51,9 @@
 ## 4. 그림으로 정리
 
 - `../06_Diagrams/README.md` — WdgM/WdgIf/Wdg 관계
-- `../06_Diagrams/01_supervision_cycle.md` — Alive supervision cycle
-- `../06_Diagrams/02_alive_deadline_logical.md` — 3종 감시 비교
-- `../06_Diagrams/03_failure_to_reset.md` — 실패 → reset
+- `../06_Diagrams/S3_Alive_supervision_cycle.md` — Alive supervision cycle
+- `../06_Diagrams/S4_DeadlineLogical_alive_deadline_logical.md` — 3종 감시 비교
+- `../06_Diagrams/S5_FailureAPI_failure_to_reset.md` — 실패 → reset
 
 ---
 

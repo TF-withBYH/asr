@@ -117,7 +117,7 @@
 9. Generation phase의 입력은?
 10. RTE와 BSW Scheduler의 관계는?
 
-**산출물:** `06_Diagrams/01_architecture.md` 직접 그리기
+**산출물:** `06_Diagrams/S1_VFB_architecture.md` 직접 그리기
 
 ---
 
@@ -146,7 +146,7 @@
 11. RTE generator가 task body를 만드는 이유는?
 12. RTE가 OS task를 직접 만들지 않는 이유는?
 
-**산출물:** `06_Diagrams/02_generation.md` + 설정 컨테이너 표
+**산출물:** `06_Diagrams/S2_Generation_generation.md` + 설정 컨테이너 표
 
 ---
 
@@ -177,7 +177,7 @@
 14. RTE가 OS resource/event/alarm을 사용하는 방식은?
 15. `Rte_Start`/`Rte_Stop`과 `SchM_Init`/`SchM_Deinit`의 순서는?
 
-**산출물:** `06_Diagrams/03_runnable_mapping.md` + Runnable/Event/Task 표
+**산출물:** `06_Diagrams/S3_Scheduling_runnable_mapping.md` + Runnable/Event/Task 표
 
 ---
 
@@ -208,7 +208,7 @@
 14. `Rte_Enter`/`Rte_Exit` exclusive area는?
 15. InterRunnableVariable과 PerInstanceMemory의 차이는?
 
-**산출물:** `06_Diagrams/04_communication.md` + S/R·C/S 시퀀스
+**산출물:** `06_Diagrams/S4_Communication_communication.md` + S/R·C/S 시퀀스
 
 ---
 
@@ -237,7 +237,7 @@
 13. `Rte_PartitionTerminated`/`Rte_PartitionRestarting`/`Rte_RestartPartition`은?
 14. `Rte_Init`/`Rte_StartTiming`은?
 
-**산출물:** `06_Diagrams/05_mode_trigger.md` + 초기화 시퀀스
+**산출물:** `06_Diagrams/S5_ModeTrigger_mode_trigger.md` + 초기화 시퀀스
 
 ---
 
@@ -293,19 +293,21 @@
 
 ## 5. 산출물 체크리스트
 
-- [ ] VFB/RTE/SWC/BSW/OS/COM 관계도
-- [ ] Contract/Generation phase 흐름도
-- [ ] Port/Interface/Connector 구조
-- [ ] Runnable category 1A/1B/2 비교표
-- [ ] RTEEvent 15종 표
-- [ ] Runnable → RTEEvent → Task 매핑표
-- [ ] S/R explicit/implicit, queued/unqueued 비교표
-- [ ] C/S sync/async, timeout, serialization 표
-- [ ] Mode machine/mode disabling 시퀀스
-- [ ] Trigger 4종 비교표
-- [ ] RTE lifecycle 순서
-- [ ] RTE API + SchM API 치트시트
-- [ ] RTE configuration container 표
+- [x] VFB/RTE/SWC/BSW/OS/COM 관계도
+- [x] Contract/Generation phase 흐름도
+- [x] Port/Interface/Connector 구조
+- [x] Runnable category 1A/1B/2 비교표
+- [x] RTEEvent 15종 표
+- [x] Runnable → RTEEvent → Task 매핑표
+- [x] S/R explicit/implicit, queued/unqueued 비교표
+- [x] C/S sync/async, timeout, serialization 표
+- [x] Mode machine/mode disabling 시퀀스
+- [x] Trigger 4종 비교표
+- [x] RTE lifecycle 순서
+- [x] RTE API + SchM API 치트시트
+- [x] RTE configuration container 표
+
+> 심화 노트: [`05_Notes/README.md`](05_Notes/README.md) — Stage 1~6 + 연계 노트 14편 (S1~S6, Sx)
 
 ---
 
@@ -338,7 +340,7 @@ RTE/
 ├── 02_Requirements/           ← SRS RTE + 요구사항 ID 표
 ├── 03_RTE_Spec/               ← SWS RTE + Requirements/Config Summary.xlsx
 ├── 04_Related_Modules/        ← OS/COM/LdCom/NvM/IOC/BswM/ComM/EcuM 링크
-├── 05_Notes/                  ← 노트 템플릿
+├── 05_Notes/                  ← 심화 노트 + 템플릿 (README.md 인덱스)
 ├── 06_Diagrams/               ← Mermaid 구조도/시퀀스
 └── 99_Cheatsheet/             ← API/설정/용어 요약
 ```

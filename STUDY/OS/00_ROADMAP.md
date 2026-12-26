@@ -26,7 +26,7 @@
 
 > OS 스터디가 주력이고, RTE는 **OS와 직접 맞닿는 부분만** 같이 읽습니다.
 > RTE 전체는 OS 스터디가 끝난 뒤 [`../RTE/00_ROADMAP.md`](../RTE/00_ROADMAP.md)에서 다룹니다.
-> 상세 정리: [`04_Related_Modules/RTE_Companion.md`](04_Related_Modules/RTE_Companion.md)
+> 상세 정리: [`04_Related_Modules/Sx_연계_RTE_Companion.md`](04_Related_Modules/Sx_연계_RTE_Companion.md)
 
 | OS 단계 | 함께 볼 RTE / SchM | 핵심 포인트 |
 |---|---|---|
@@ -85,14 +85,14 @@
 | **5** | Scalability / Hook / 주변 API | SWS 7.11~7.15 (p116~127) → Ch12~14 (p265~275) | Hook/SC 표 |
 | **6** | API / 설정 / 생성 | SWS Ch8 (p128~193) → Ch10 (p202~261) → Ch11 (p262~264) | API/설정 치트시트 |
 
-> **Core & Partition 개념 정리:** [`01_Concept/Core_and_Partition.md`](01_Concept/Core_and_Partition.md)
+> **Core & Partition 개념 정리:** [`01_Concept/S4_MultiCore_Core_and_Partition.md`](01_Concept/S4_MultiCore_Core_and_Partition.md)
 > — Core ↔ OS-Application ↔ Partition 관계, `OsApplicationCoreRef`/`OsAppEcucPartitionRef`,
 > cross-core 제약, partition restart(`Rte_Partition*`), 경계별 통신(IOC) 표.
 >
-> **OS Entity 전체 목록:** [`01_Concept/OS_Entities.md`](01_Concept/OS_Entities.md)
+> **OS Entity 전체 목록:** [`01_Concept/S1_Core_OS_Entities.md`](01_Concept/S1_Core_OS_Entities.md)
 > — Task/ISR/Event/Resource/Spinlock/Counter/Alarm/ScheduleTable/OS-Application/TrustedFunction/Hook/PeripheralArea/IOC와 설정 컨테이너 카탈로그.
 >
-> **Trusted / Non-trusted 정리:** [`01_Concept/Trusted_NonTrusted.md`](01_Concept/Trusted_NonTrusted.md)
+> **Trusted / Non-trusted 정리:** [`01_Concept/S3_Protection_Trusted_NonTrusted.md`](01_Concept/S3_Protection_Trusted_NonTrusted.md)
 > — 신뢰 등급 비교표, `CallTrustedFunction` 흐름·스케줄링/타이밍 규칙, RTE Trusted Partition, 설정 매핑.
 
 > 1~2단계가 OS의 80%입니다. 3~4단계는 **보호와 멀티코어**라는 AUTOSAR 확장입니다.
@@ -113,7 +113,7 @@
 6. SRS 4.2 Real-Time Operating System (p12~14)
 
 > **RTE 연계 (companion):** SWS RTE 4.1.8 (p113~115), 4.2.2 (p119~131), 4.2.4 (p153~156),
-> 6.5.1~6.5.2 (p714~716) → [`04_Related_Modules/RTE_Companion.md`](04_Related_Modules/RTE_Companion.md) §1~3
+> 6.5.1~6.5.2 (p714~716) → [`04_Related_Modules/Sx_연계_RTE_Companion.md`](04_Related_Modules/Sx_연계_RTE_Companion.md) §1~3
 
 **체크 질문**
 1. AUTOSAR OS와 OSEK OS의 관계는?
@@ -133,7 +133,10 @@
 15. Cat1 ISR은 언제 허용되고, 왜 trusted여야 하나?
 16. BSW Scheduler의 critical section 보호 방식 2가지와 trade-off는?
 
-**산출물:** `06_Diagrams/01_task_states.md` 직접 그리기 + `06_Diagrams/05_interrupt_flow.md` 흐름 정리
+**산출물:** `06_Diagrams/S1_Core_task_states.md` 직접 그리기 + `06_Diagrams/S1_Core_interrupt_flow.md` 흐름 정리
+
+> **스케줄링 시나리오 전체:** [`05_Notes/S1_Core_Scheduling_Scenarios.md`](05_Notes/S1_Core_Scheduling_Scenarios.md) — Task/Resource/PCP/Event/ISR/시간/보호/멀티코어 43개 케이스 CPU 실행 타임라인(Gantt)
+> · 통합 뷰어: [`06_Diagrams/scheduling/S1_Core_scheduling_scenarios.html`](06_Diagrams/scheduling/S1_Core_scheduling_scenarios.html)
 
 ---
 
@@ -148,7 +151,7 @@
 6. SRS 4.6 Timer Services (p24)
 
 > **RTE 연계 (companion):** SWS RTE 4.2.2.8~4.2.2.10 (p137~140), 4.6.1 (p365~369),
-> 6.7 (p741~744), 8.9.2.2 (p937) → [`04_Related_Modules/RTE_Companion.md`](04_Related_Modules/RTE_Companion.md) §1~3
+> 6.7 (p741~744), 8.9.2.2 (p937) → [`04_Related_Modules/Sx_연계_RTE_Companion.md`](04_Related_Modules/Sx_연계_RTE_Companion.md) §1~3
 
 **체크 질문**
 1. Counter의 modulus, max allowed value, min cycle은?
@@ -167,7 +170,7 @@
 14. `MaxShorten`/`MaxLengthen`/precision은 무엇인가?
 15. Schedule table state 4~5가지는?
 
-**산출물:** `06_Diagrams/02_schedule_table.md` + 직접 시간축 계산
+**산출물:** `06_Diagrams/S2_Timing_schedule_table.md` + 직접 시간축 계산
 
 ---
 
@@ -182,7 +185,7 @@
 6. SRS 4.5 Protection Facilities (p18~23)
 
 > **RTE 연계 (companion):** SWS RTE 4.2.5.5 (p161~165) Exclusive Areas,
-> 8.9.2.1 (p933) BSW ExclusiveArea → [`04_Related_Modules/RTE_Companion.md`](04_Related_Modules/RTE_Companion.md) §1~3
+> 8.9.2.1 (p933) BSW ExclusiveArea → [`04_Related_Modules/Sx_연계_RTE_Companion.md`](04_Related_Modules/Sx_연계_RTE_Companion.md) §1~3
 
 **체크 질문**
 1. OS-Application이란 무엇이고 왜 필요한가?
@@ -201,7 +204,7 @@
 14. ProtectionHook이 없으면 어떻게 되나?
 15. OS-Application restart 시 어떤 객체가 정리되나?
 
-**산출물:** `06_Diagrams/03_protection.md` + 보호 오류 → 반응표
+**산출물:** `06_Diagrams/S3_Protection_protection.md` + 보호 오류 → 반응표
 
 ---
 
@@ -215,7 +218,7 @@
 5. EXP Layered Software Architecture (RTE/OS/IOC 위치)
 
 > **RTE 연계 (companion):** SWS RTE 4.3.4 (p301) Inter-Partition communication,
-> 4.2.5.5 `OS_SPINLOCK` (p163) → [`04_Related_Modules/RTE_Companion.md`](04_Related_Modules/RTE_Companion.md) §1~3
+> 4.2.5.5 `OS_SPINLOCK` (p163) → [`04_Related_Modules/Sx_연계_RTE_Companion.md`](04_Related_Modules/Sx_연계_RTE_Companion.md) §1~3
 
 **체크 질문**
 1. Master core와 slave core는 어떻게 기동하나?
@@ -237,7 +240,7 @@
 17. Multi-core에서 OS-Application이 SC1/SC2에서도 필수인 이유는?
 18. partition restart 시 `Rte_PartitionTerminated` / `Rte_PartitionRestarting` / `Rte_RestartPartition`은 각각 언제 호출되나?
 
-**산출물:** `06_Diagrams/04_multicore_ioc.md` + 코어 기동 시퀀스 + [`01_Concept/Core_and_Partition.md`](01_Concept/Core_and_Partition.md) 읽기
+**산출물:** `06_Diagrams/S4_MultiCore_multicore_ioc.md` + 코어 기동 시퀀스 + [`01_Concept/S4_MultiCore_Core_and_Partition.md`](01_Concept/S4_MultiCore_Core_and_Partition.md) 읽기
 
 ---
 
@@ -282,7 +285,7 @@
 3. SWS Ch11 Generation of the OS (p262~264)
 4. RTE 연계: SWS RTE Ch6.5 (p714~734) SchM API, Ch6.7 (p741~744) lifecycle,
    Ch8.9.2 (p930~960) BSW module instance config
-   → [`04_Related_Modules/RTE_Companion.md`](04_Related_Modules/RTE_Companion.md) §3~5
+   → [`04_Related_Modules/Sx_연계_RTE_Companion.md`](04_Related_Modules/Sx_연계_RTE_Companion.md) §3~5
 
 **체크 질문**
 1. Task API 10개 이상을 나열할 수 있나?
@@ -323,6 +326,7 @@
 - [ ] Basic/Extended Task, Cat1/Cat2 ISR 비교표
 - [ ] Cat1/Cat2 interrupt 흐름과 모듈별 설정 책임
 - [ ] Cat1 사용 조건 / decoupling / trust 정리
+- [ ] 스케줄링 시나리오 43개 타임라인 이해 (`S1_Core_Scheduling_Scenarios.md`)
 - [ ] Counter/Alarm 동작 표
 - [ ] Schedule Table 구조(offset/duration/expiry point) 그림
 - [ ] Implicit/Explicit synchronization 비교표
@@ -336,7 +340,7 @@
 - [ ] Scalability Class 1~4 비교표
 - [ ] Hook 6종 호출 순서
 - [ ] OS API + 설정 컨테이너 치트시트
-- [ ] SchM(BSW Scheduler) ↔ OS 연결점 정리 (RTE_Companion.md)
+- [ ] SchM(BSW Scheduler) ↔ OS 연결점 정리 (Sx_연계_RTE_Companion.md)
 
 ---
 
@@ -354,7 +358,7 @@
 10. **ProtectionHook이 없으면 protection error는 ShutdownOS()** 로 이어진다.
 11. **Multi-core에서 OS-Application은 반드시 필요**하다. Task/ISR은 하나의 코어에만 묶인다.
     OS-Application이 곧 partition의 OS 표현(`OsAppEcucPartitionRef`)이며 locatable entity다.
-    상세: [`01_Concept/Core_and_Partition.md`](01_Concept/Core_and_Partition.md)
+    상세: [`01_Concept/S4_MultiCore_Core_and_Partition.md`](01_Concept/S4_MultiCore_Core_and_Partition.md)
 12. **Spinlock은 코어 간 mutual exclusion**, Resource는 같은 코어 내 mutual exclusion이다.
 13. **IOC는 OS-Application 경계를 넘는 통신**이다. 같은 OS-Application 안에서는 RTE가 직접 처리한다.
 14. **IOC는 sender/receiver만** 지원한다. Client/server는 RTE가 S/R로 변환한다.
@@ -378,7 +382,7 @@ OS/
 ├── 01_Concept/                ← EXP Layered Architecture + Interrupt Handling + Core & Partition
 ├── 02_Requirements/           ← SRS OS + 요구사항 ID 표
 ├── 03_OS_Spec/                ← SWS OS + Requirements/Config Summary.xlsx
-├── 04_Related_Modules/        ← RTE/COM/BswM/EcuM/WdgM/IOC/MCAL 링크 + RTE_Companion.md
+├── 04_Related_Modules/        ← RTE/COM/BswM/EcuM/WdgM/IOC/MCAL 링크 + Sx_연계_RTE_Companion.md
 ├── 05_Notes/                  ← 노트 템플릿
 ├── 06_Diagrams/               ← Mermaid 상태도/시퀀스
 └── 99_Cheatsheet/             ← API/설정/용어 요약

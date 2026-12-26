@@ -57,16 +57,17 @@
 ## 4. 그림으로 정리
 
 - `../06_Diagrams/README.md` — VFB/RTE/SWC/BSW 전체 구조
-- `../06_Diagrams/01_architecture.md` — RTE 계층과 통신
-- `../06_Diagrams/02_generation.md` — Contract/Generation
-- `../06_Diagrams/03_runnable_mapping.md` — Runnable/Event/Task
-- `../06_Diagrams/04_communication.md` — S/R, C/S
-- `../06_Diagrams/05_mode_trigger.md` — Mode/Trigger
+- `../06_Diagrams/S1_VFB_architecture.md` — RTE 계층과 통신
+- `../06_Diagrams/S2_Generation_generation.md` — Contract/Generation
+- `../06_Diagrams/S3_Scheduling_runnable_mapping.md` — Runnable/Event/Task
+- `../06_Diagrams/S4_Communication_communication.md` — S/R, C/S
+- `../06_Diagrams/S5_ModeTrigger_mode_trigger.md` — Mode/Trigger
 
 ---
 
 ## 5. 연결 문서
 
+- 심화 노트: [`../05_Notes/README.md`](../05_Notes/README.md) — Stage 1~6 + 연계 노트
 - 요구사항: [`../02_Requirements/README.md`](../02_Requirements/README.md) → SRS Ch4 (p20~105)
 - 구현 스펙: [`../03_RTE_Spec/README.md`](../03_RTE_Spec/README.md) → SWS Ch2~8
 - 관련 모듈: [`../04_Related_Modules/README.md`](../04_Related_Modules/README.md)

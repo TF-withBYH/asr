@@ -57,10 +57,10 @@
 ## 4. 그림으로 정리
 
 - `../06_Diagrams/README.md` — HTMSS/MSTP/EcuM/SWC 전체 구조
-- `../06_Diagrams/01_architecture.md` — 계층과 인터페이스
-- `../06_Diagrams/02_startup_sequence.md` — startup test
-- `../06_Diagrams/03_shutdown_sequence.md` — shutdown test + reset + 결과 수집
-- `../06_Diagrams/04_error_hook.md` — 실패 → hook → safe state
+- `../06_Diagrams/S2_Architecture_architecture.md` — 계층과 인터페이스
+- `../06_Diagrams/S4_StartupShutdown_startup_sequence.md` — startup test
+- `../06_Diagrams/S4_StartupShutdown_shutdown_sequence.md` — shutdown test + reset + 결과 수집
+- `../06_Diagrams/S5_API_error_hook.md` — 실패 → hook → safe state
 
 ---
 

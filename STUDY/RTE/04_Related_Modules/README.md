@@ -13,7 +13,7 @@
 | **COM** | [`AUTOSAR_SWS_COM.pdf`](../../../SWS/COM_Stack/AUTOSAR_SWS_COM.pdf) | RTE → COM: signal send/receive, callback | SWS RTE 4.1.2, 5.9 |
 | **LdCom** | [`AUTOSAR_SWS_LargeDataCOM.pdf`](../../../SWS/COM_Stack/AUTOSAR_SWS_LargeDataCOM.pdf) | RTE → LdCom: large/dynamic data | SWS RTE 4.3, 5.9 |
 | **NvM** | [`AUTOSAR_SWS_NVRAMManager.pdf`](../../../SWS/Memory_Stack/AUTOSAR_SWS_NVRAMManager.pdf) | RTE → NvM: NvBlock SWC | SWS RTE 4.1, 8 |
-| **IOC (OS)** | [`AUTOSAR_SWS_OS.pdf`](../../../SWS/OS_RTE/AUTOSAR_SWS_OS.pdf) | RTE → IOC: inter-partition/inter-core communication | SWS RTE 4.2, SWS OS 7.10. 상세는 [`OS/01_Concept/Core_and_Partition.md`](../../OS/01_Concept/Core_and_Partition.md) |
+| **IOC (OS)** | [`AUTOSAR_SWS_OS.pdf`](../../../SWS/OS_RTE/AUTOSAR_SWS_OS.pdf) | RTE → IOC: inter-partition/inter-core communication | SWS RTE 4.2, SWS OS 7.10. 상세는 [`OS/01_Concept/S4_MultiCore_Core_and_Partition.md`](../../OS/01_Concept/S4_MultiCore_Core_and_Partition.md) |
 | **BswM** | [`AUTOSAR_SWS_BSWModeManager.pdf`](../../../SWS/Services/AUTOSAR_SWS_BSWModeManager.pdf) | BswM → RTE/SchM: mode switch | SWS RTE 4.4 |
 | **ComM** | [`AUTOSAR_SWS_COMManager.pdf`](../../../SWS/COM_Stack/AUTOSAR_SWS_COMManager.pdf) | ComM → RTE/SchM: communication mode | SWS RTE 4.4 |
 | **EcuM** | [`AUTOSAR_SWS_ECUStateManager.pdf`](../../../SWS/Services/AUTOSAR_SWS_ECUStateManager.pdf) | EcuM → RTE: `SchM_Init`, `Rte_Start`, `Rte_Stop`, `SchM_Deinit` | SWS RTE 4.6 |
@@ -68,11 +68,14 @@ SchM ── BswSchedulableEntity / BswEvent ────────────
 
 | 주제 | 문서 |
 |---|---|
+| **심화 노트 인덱스** | [`../05_Notes/README.md`](../05_Notes/README.md) |
+| **OS ↔ RTE 상호작용** | [`../05_Notes/Sx_연계_OS_RTE_Interaction.md`](../05_Notes/Sx_연계_OS_RTE_Interaction.md) |
+| **BSW 서비스·포트 연계** | [`../05_Notes/Sx_연계_BSW_Service_Ports.md`](../05_Notes/Sx_연계_BSW_Service_Ports.md) |
 | VFB 개념 | [`../01_Concept/AUTOSAR_EXP_VFB.pdf`](../01_Concept/AUTOSAR_EXP_VFB.pdf) |
 | 계층 구조 | [`../01_Concept/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf`](../01_Concept/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf) |
 | OS 로드맵 | [`../../OS/00_ROADMAP.md`](../../OS/00_ROADMAP.md) |
-| **Core & Partition 개념** | [`../../OS/01_Concept/Core_and_Partition.md`](../../OS/01_Concept/Core_and_Partition.md) |
-| **Trusted / Non-trusted** | [`../../OS/01_Concept/Trusted_NonTrusted.md`](../../OS/01_Concept/Trusted_NonTrusted.md) |
+| **Core & Partition 개념** | [`../../OS/01_Concept/S4_MultiCore_Core_and_Partition.md`](../../OS/01_Concept/S4_MultiCore_Core_and_Partition.md) |
+| **Trusted / Non-trusted** | [`../../OS/01_Concept/S3_Protection_Trusted_NonTrusted.md`](../../OS/01_Concept/S3_Protection_Trusted_NonTrusted.md) |
 | BswM 로드맵 | [`../../BswM/00_ROADMAP.md`](../../BswM/00_ROADMAP.md) |
 | ComM 로드맵 | [`../../ComM/00_ROADMAP.md`](../../ComM/00_ROADMAP.md) |
 | EcuM 로드맵 | [`../../EcuM/00_ROADMAP.md`](../../EcuM/00_ROADMAP.md) |

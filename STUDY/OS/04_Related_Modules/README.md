@@ -29,13 +29,13 @@
 | OS-Application | Task/ISR/Alarm/Counter/ScheduleTable/Hook의 묶음. fault containment 단위. **Partition의 OS 표현** | SWS OS 7.6, SWS RTE 4.3.4.4 |
 | Partition | ECU를 나눈 기능/격리 단위(EcuC `EcucPartition`). SW-C·BSW module을 담고, memory protection 경계(코어가 다르면 core 경계)를 이룸. OS에서는 `OsApplication`으로 구현 | SWS OS 7.6, 7.7.1, 7.10.1; SWS RTE App. E.3.1 |
 | 연결 설정 | `OsAppEcucPartitionRef`(OsApplication → EcucPartition), `OsApplicationCoreRef`(OsApplication → Core) | SWS OS 10.2.9 |
-| Trusted / Non-trusted | privileged/non-privileged 실행 권한. 상세: [`Trusted_NonTrusted.md`](../01_Concept/Trusted_NonTrusted.md) | SWS OS 7.6 |
+| Trusted / Non-trusted | privileged/non-privileged 실행 권한. 상세: [`S3_Protection_Trusted_NonTrusted.md`](../01_Concept/S3_Protection_Trusted_NonTrusted.md) | SWS OS 7.6 |
 | IOC | OS-Application 경계를 넘는 통신 | SWS OS 7.10 |
 | Spinlock | 코어 간 mutual exclusion | SWS OS 7.9 |
 
 > **OS-Application vs Partition:** Partition은 ECU 설정(EcuC) 관점의 기능/격리 단위이고,
 > OS에서의 표현이 OS-Application이다. RTE SWS 4.3.4.4 원문: "The OS representation of a
-> partition is an OS Application." 상세 정리: [`Core & Partition`](../01_Concept/Core_and_Partition.md)
+> partition is an OS Application." 상세 정리: [`Core & Partition`](../01_Concept/S4_MultiCore_Core_and_Partition.md)
 
 ---
 
@@ -68,11 +68,11 @@ OS ── StartCore / StartNonAutosarCore ────────────�
 | 주제 | 문서 |
 |---|---|
 | 계층 구조 | [`../01_Concept/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf`](../01_Concept/AUTOSAR_EXP_LayeredSoftwareArchitecture.pdf) |
-| **Core & Partition 개념** | [`../01_Concept/Core_and_Partition.md`](../01_Concept/Core_and_Partition.md) — Core/OS-Application/Partition 관계, cross-core 규칙, partition restart |
-| **Trusted / Non-trusted** | [`../01_Concept/Trusted_NonTrusted.md`](../01_Concept/Trusted_NonTrusted.md) — 신뢰 등급, `CallTrustedFunction`, RTE Trusted Partition |
-| Interrupt | [`../01_Concept/AUTOSAR_EXP_InterruptHandlingExplanation.pdf`](../01_Concept/AUTOSAR_EXP_InterruptHandlingExplanation.pdf) · [개념 요약 §4](../01_Concept/README.md) · [흐름도](../06_Diagrams/05_interrupt_flow.md) |
-| **RTE 연계 읽기 (OS companion)** | [`RTE_Companion.md`](RTE_Companion.md) — OS 단계별 RTE/SchM 읽기 범위, OS↔RTE 연결점, SchM(BSW Scheduler) 최소 요약 |
-| **Exclusive Area: OS ↔ SchM** | [`../05_Notes/ExclusiveArea_SchM.md`](../05_Notes/ExclusiveArea_SchM.md) — Exclusive Area 추상화, `SchM_Enter/Exit` 생성, `RteExclusiveAreaImplMechanism`별 OS 메커니즘·제약 |
+| **Core & Partition 개념** | [`../01_Concept/S4_MultiCore_Core_and_Partition.md`](../01_Concept/S4_MultiCore_Core_and_Partition.md) — Core/OS-Application/Partition 관계, cross-core 규칙, partition restart |
+| **Trusted / Non-trusted** | [`../01_Concept/S3_Protection_Trusted_NonTrusted.md`](../01_Concept/S3_Protection_Trusted_NonTrusted.md) — 신뢰 등급, `CallTrustedFunction`, RTE Trusted Partition |
+| Interrupt | [`../01_Concept/AUTOSAR_EXP_InterruptHandlingExplanation.pdf`](../01_Concept/AUTOSAR_EXP_InterruptHandlingExplanation.pdf) · [개념 요약 §4](../01_Concept/README.md) · [흐름도](../06_Diagrams/S1_Core_interrupt_flow.md) |
+| **RTE 연계 읽기 (OS companion)** | [`Sx_연계_RTE_Companion.md`](Sx_연계_RTE_Companion.md) — OS 단계별 RTE/SchM 읽기 범위, OS↔RTE 연결점, SchM(BSW Scheduler) 최소 요약 |
+| **Exclusive Area: OS ↔ SchM** | [`../05_Notes/Sx_연계_ExclusiveArea_SchM.md`](../05_Notes/Sx_연계_ExclusiveArea_SchM.md) — Exclusive Area 추상화, `SchM_Enter/Exit` 생성, `RteExclusiveAreaImplMechanism`별 OS 메커니즘·제약 |
 | RTE 로드맵 | [`../../RTE/00_ROADMAP.md`](../../RTE/00_ROADMAP.md) |
 | EcuM 로드맵 | [`../../EcuM/00_ROADMAP.md`](../../EcuM/00_ROADMAP.md) |
 | BswM 로드맵 | [`../../BswM/00_ROADMAP.md`](../../BswM/00_ROADMAP.md) |
@@ -85,9 +85,12 @@ OS ── StartCore / StartNonAutosarCore ────────────�
 
 > 목록·읽는 순서: [`../05_Notes/README.md`](../05_Notes/README.md)
 
-- **연계**: [`ExclusiveArea_SchM.md`](../05_Notes/ExclusiveArea_SchM.md) · [`OSAL_RTE_Interaction.md`](../05_Notes/OSAL_RTE_Interaction.md) · [`IOC_Detail.md`](../05_Notes/IOC_Detail.md)
-- **동기화/보호**: [`Resource_PriorityCeiling.md`](../05_Notes/Resource_PriorityCeiling.md) · [`TimingProtection.md`](../05_Notes/TimingProtection.md) · [`ServiceProtection_ErrorHandling.md`](../05_Notes/ServiceProtection_ErrorHandling.md) · [`StackMonitoring.md`](../05_Notes/StackMonitoring.md)
-- **구조/생성**: [`Hook_Functions.md`](../05_Notes/Hook_Functions.md) · [`OS_Generation_Consistency.md`](../05_Notes/OS_Generation_Consistency.md) · [`OSEK_vs_AUTOSAR_OS.md`](../05_Notes/OSEK_vs_AUTOSAR_OS.md)
+- **연계**: [`Sx_연계_ExclusiveArea_SchM.md`](../05_Notes/Sx_연계_ExclusiveArea_SchM.md) · [`Sx_연계_OSAL_RTE_Interaction.md`](../05_Notes/Sx_연계_OSAL_RTE_Interaction.md) · [`S4_MultiCore_IOC_Detail.md`](../05_Notes/S4_MultiCore_IOC_Detail.md)
+- **동기화/보호**: [`S1_Core_Resource_PriorityCeiling.md`](../05_Notes/S1_Core_Resource_PriorityCeiling.md) · [`S3_Protection_TimingProtection.md`](../05_Notes/S3_Protection_TimingProtection.md) · [`S3_Protection_ServiceProtection_ErrorHandling.md`](../05_Notes/S3_Protection_ServiceProtection_ErrorHandling.md) · [`S3_Protection_StackMonitoring.md`](../05_Notes/S3_Protection_StackMonitoring.md)
+- **시간/스케줄링**: [`S2_Timing_Alarm_vs_ScheduleTable.md`](../05_Notes/S2_Timing_Alarm_vs_ScheduleTable.md) — 주기 Task 활성화를 Alarm vs ScheduleTable 중 무엇으로?
+- **개념/보호**: [`S3_Protection_FaultContainment.md`](../05_Notes/S3_Protection_FaultContainment.md) — Fault containment(결함 격리·봉쇄)란 무엇이고 왜 OS-Application/Partition으로 나누는가?
+- **API 레퍼런스**: [`S6_API_OS_API_Reference.md`](../05_Notes/S6_API_OS_API_Reference.md) — OS API 호출 문맥 매트릭스(SWS OS Tab.1)와 API별 상세
+- **구조/생성**: [`S5_Scalability_Hook_Functions.md`](../05_Notes/S5_Scalability_Hook_Functions.md) · [`S6_API_OS_Generation_Consistency.md`](../05_Notes/S6_API_OS_Generation_Consistency.md) · [`S1_Core_OSEK_vs_AUTOSAR_OS.md`](../05_Notes/S1_Core_OSEK_vs_AUTOSAR_OS.md)
 
 ---
 
@@ -99,6 +102,6 @@ OS ── StartCore / StartNonAutosarCore ────────────�
 4. BswM은 OS에 직접 접근하나, RTE/SchM을 통해 접근하나?
 5. WdgM은 OS에서 무엇을 얻나? (counter, OS-Application)
 6. GPT와 OS timer의 역할 분담은?
-7. OS-Application과 partition은 같은 개념인가? → [`Core_and_Partition.md`](../01_Concept/Core_and_Partition.md) §1~2
+7. OS-Application과 partition은 같은 개념인가? → [`S4_MultiCore_Core_and_Partition.md`](../01_Concept/S4_MultiCore_Core_and_Partition.md) §1~2
    (Partition = EcuC `EcucPartition`, OS 표현 = `OsApplication`; `OsAppEcucPartitionRef`로 연결)
 8. Spinlock과 Resource는 각각 어느 경계를 보호하나?

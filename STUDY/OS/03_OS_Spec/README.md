@@ -97,7 +97,7 @@ RUNNING --preempt--> READY --dispatch--> RUNNING
 > 보호가 필요한 시스템에서는 Category 1을 피하는 것이 원칙이다.
 > Interrupt 흐름·모듈별 설정 책임·critical section 상세는
 > [`../01_Concept/README.md`](../01_Concept/README.md) §4와
-> [`../06_Diagrams/05_interrupt_flow.md`](../06_Diagrams/05_interrupt_flow.md) 참고.
+> [`../06_Diagrams/S1_Core_interrupt_flow.md`](../06_Diagrams/S1_Core_interrupt_flow.md) 참고.
 
 ### 3.3 Resource / Event / Alarm / Counter
 
@@ -163,10 +163,10 @@ RUNNING --preempt--> READY --dispatch--> RUNNING
 ### 5.1 OS-Application
 
 - Task, ISR, Alarm, Counter, ScheduleTable, Hook, TrustedFunction의 묶음.
-- **Partition(EcuC `EcucPartition`)의 OS 표현** — `OsAppEcucPartitionRef`로 연결. 상세: [`Core & Partition`](../01_Concept/Core_and_Partition.md)
+- **Partition(EcuC `EcucPartition`)의 OS 표현** — `OsAppEcucPartitionRef`로 연결. 상세: [`Core & Partition`](../01_Concept/S4_MultiCore_Core_and_Partition.md)
 - 상태: `APPLICATION_ACCESSIBLE`, `APPLICATION_RESTARTING`, `APPLICATION_TERMINATED`.
 - Trusted: privileged mode, 보호 우회 가능. Non-trusted: non-privileged, 보호 적용.
-  → Trusted/Non-trusted 비교·`CallTrustedFunction`·RTE Trusted Partition: [`Trusted_NonTrusted.md`](../01_Concept/Trusted_NonTrusted.md)
+  → Trusted/Non-trusted 비교·`CallTrustedFunction`·RTE Trusted Partition: [`S3_Protection_Trusted_NonTrusted.md`](../01_Concept/S3_Protection_Trusted_NonTrusted.md)
 - `TerminateApplication()`, `AllowAccess()`, `GetApplicationState()`, `OsRestartTask`.
 
 ### 5.2 Protection 3종
@@ -203,7 +203,7 @@ RUNNING --preempt--> READY --dispatch--> RUNNING
 - OS-Application이 **locatable entity**이며 하나의 코어에 바인딩된다.
 - `ShutdownAllCores()` = 동기화 종료, `ShutdownOS()` = 해당 코어만 종료.
 - spinlock: `GetSpinlock`, `ReleaseSpinlock`, `TryToGetSpinlock`.
-- cross-core 제약·partition restart·경계별 통신 상세: [`Core & Partition`](../01_Concept/Core_and_Partition.md)
+- cross-core 제약·partition restart·경계별 통신 상세: [`Core & Partition`](../01_Concept/S4_MultiCore_Core_and_Partition.md)
 
 ### 6.2 IOC
 
@@ -224,7 +224,7 @@ RUNNING --preempt--> READY --dispatch--> RUNNING
 
 | 기능 | SC1 | SC2 | SC3 | SC4 |
 |---|---|---|---|---|
-| OSEK OS / Counter / SWFRT / ScheduleTable / StackMonitoring | O | O | O | O |
+| OSEK OS / Counter / SWFRT / ScheduleTable / S3_Protection_StackMonitoring | O | O | O | O |
 | ProtectionHook | - | O | O | O |
 | Timing Protection | - | O | - | O |
 | Global time sync | - | O | - | O |
@@ -269,6 +269,7 @@ RUNNING --preempt--> READY --dispatch--> RUNNING
 | Peripheral | `ReadPeripheralX`, `WritePeripheralX`, `ModifyPeripheralX` | p120~121 |
 
 > 정확한 signature/return value는 Ch8 표를 직접 확인한다. 표에는 calling context 제약도 함께 있다.
+> **호출 문맥 매트릭스·API별 상세(Prototype, S/A, Reentrancy, 반환값)**: [`../05_Notes/S6_API_OS_API_Reference.md`](../05_Notes/S6_API_OS_API_Reference.md)
 
 ---
 
@@ -277,7 +278,7 @@ RUNNING --preempt--> READY --dispatch--> RUNNING
 | 컨테이너 | 역할 |
 |---|---|
 | `Os` | 모듈 루트 |
-| `OsOS` | `OsNumberOfCores`, `OsScalabilityClass`, `OsStackMonitoring`, `OsStatus`, hook, `OsUseResScheduler` |
+| `OsOS` | `OsNumberOfCores`, `OsScalabilityClass`, `OsS3_Protection_StackMonitoring`, `OsStatus`, hook, `OsUseResScheduler` |
 | `OsTask` | priority, schedule, activation, autostart, event/resource ref, timing protection |
 | `OsIsr` | category, priority, vector, resource ref, timing protection |
 | `OsCounter` | max allowed value, min cycle, ticks per base, type, seconds per tick |
@@ -314,10 +315,10 @@ RUNNING --preempt--> READY --dispatch--> RUNNING
 ## 11. 연결 문서
 
 - 개념: [`../01_Concept/README.md`](../01_Concept/README.md)
-- 개념 심화: [`../01_Concept/Core_and_Partition.md`](../01_Concept/Core_and_Partition.md)
-- **OS Entity 목록**: [`../01_Concept/OS_Entities.md`](../01_Concept/OS_Entities.md)
-- **Trusted / Non-trusted**: [`../01_Concept/Trusted_NonTrusted.md`](../01_Concept/Trusted_NonTrusted.md)
+- 개념 심화: [`../01_Concept/S4_MultiCore_Core_and_Partition.md`](../01_Concept/S4_MultiCore_Core_and_Partition.md)
+- **OS Entity 목록**: [`../01_Concept/S1_Core_OS_Entities.md`](../01_Concept/S1_Core_OS_Entities.md)
+- **Trusted / Non-trusted**: [`../01_Concept/S3_Protection_Trusted_NonTrusted.md`](../01_Concept/S3_Protection_Trusted_NonTrusted.md)
 - 요구사항: [`../02_Requirements/README.md`](../02_Requirements/README.md)
 - 다이어그램: [`../06_Diagrams/README.md`](../06_Diagrams/README.md)
 - 치트시트: [`../99_Cheatsheet/README.md`](../99_Cheatsheet/README.md)
-- **심화 노트 인덱스**: [`../05_Notes/README.md`](../05_Notes/README.md) — ExclusiveArea_SchM, Resource_PriorityCeiling, TimingProtection, ServiceProtection_ErrorHandling, StackMonitoring, Hook_Functions, OS_Generation_Consistency, OSEK_vs_AUTOSAR_OS, IOC_Detail, OSAL_RTE_Interaction
+- **심화 노트 인덱스**: [`../05_Notes/README.md`](../05_Notes/README.md) — Sx_연계_ExclusiveArea_SchM, S1_Core_Resource_PriorityCeiling, S3_Protection_TimingProtection, S3_Protection_ServiceProtection_ErrorHandling, S3_Protection_StackMonitoring, S5_Scalability_Hook_Functions, S6_API_OS_Generation_Consistency, S1_Core_OSEK_vs_AUTOSAR_OS, S4_MultiCore_IOC_Detail, Sx_연계_OSAL_RTE_Interaction

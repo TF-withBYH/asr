@@ -1,6 +1,7 @@
 # [주제] — RTE 스터디 노트
 
-> 사용법: 이 파일을 `01_RunnableEventTask.md`, `02_SenderReceiver.md`, `03_ClientServer.md` 처럼 복사해서 채웁니다.
+> 사용법: 이 파일을 `S<단계>_<주제>_<이름>.md` 규칙으로 복사해서 채웁니다. 예: `S3_Scheduling_Runnable_RTEEvent_Task.md`, `S4_Communication_SenderReceiver.md`, `Sx_연계_OS_RTE_Interaction.md`
+> 노트 목록/인덱스는 [`README.md`](README.md)에 추가합니다.
 
 ## 1. 학습 범위
 - 문서 / 챕터 / 페이지:

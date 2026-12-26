@@ -141,7 +141,7 @@
 9. mode에서 Alive 감시가 정의되지 않은 CP는?
 10. Annex A Scenario A/B의 차이는?
 
-**산출물:** `06_Diagrams/01_supervision_cycle.md` + 직접 계산 예제 2개
+**산출물:** `06_Diagrams/S3_Alive_supervision_cycle.md` + 직접 계산 예제 2개
 
 ---
 
@@ -167,7 +167,7 @@
 11. Deadline/Logical 실패에 Alive 같은 tolerance가 있나?
 12. `WdgM_CheckpointReached` 한 번에 어떤 감시가 수행되나?
 
-**산출물:** `06_Diagrams/02_alive_deadline_logical.md` + graph 예제 직접 그리기
+**산출물:** `06_Diagrams/S4_DeadlineLogical_alive_deadline_logical.md` + graph 예제 직접 그리기
 
 ---
 
@@ -202,7 +202,7 @@
     `WdgMAliveSupervision`, `WdgMDeadlineSupervision`, `WdgMExternalLogicalSupervision`,
     `WdgMTrigger`, `WdgMLocalStatusParams`는 각각 무엇을 정하나?
 
-**산출물:** `06_Diagrams/03_failure_to_reset.md` + 에러 반응표 + API/설정 치트시트
+**산출물:** `06_Diagrams/S5_FailureAPI_failure_to_reset.md` + 에러 반응표 + API/설정 치트시트
 
 ---
 

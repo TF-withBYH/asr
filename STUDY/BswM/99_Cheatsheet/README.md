@@ -1,7 +1,7 @@
 # Mode Management 치트시트
 
 > 공부하면서 계속 갱신하는 요약본. (근거: AUTOSAR CP R4.4 EXP / SRS / SWS)
-> 상세 문서: [IMMEDIATE vs DEFERRED](IMMEDIATE_vs_DEFERRED.md)
+> 상세 문서: [IMMEDIATE vs DEFERRED](S2_Arbitration_IMMEDIATE_vs_DEFERRED.md)
 
 ---
 
@@ -72,7 +72,7 @@ BswMConfig
 - Rule은 **요청/indication이 바뀔 때** + **MainFunction에서** 평가.
 - **Immediate**: 해당 port를 쓰는 rule만 호출자 컨텍스트에서 즉시 평가.
 - **Deferred**: MainFunction에서 매 주기 평가.
-  → 설정 위치, RTE 생성 코드 차이, 주의점은 [IMMEDIATE_vs_DEFERRED.md](IMMEDIATE_vs_DEFERRED.md) 참고.
+  → 설정 위치, RTE 생성 코드 차이, 주의점은 [S2_Arbitration_IMMEDIATE_vs_DEFERRED.md](S2_Arbitration_IMMEDIATE_vs_DEFERRED.md) 참고.
 - 처리 중 들어온 요청은 postpone (immediate는 끝난 직후, deferred는 다음 주기).
 - **Triggered** action list: rule 결과가 **바뀔 때만** (F→T, T→F).
 - **Conditional** action list: 평가될 때마다.

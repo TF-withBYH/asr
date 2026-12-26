@@ -90,10 +90,10 @@ flowchart LR
 
 | 파일 | 흐름 | 한 줄 요약 |
 |---|---|---|
-| [`01_architecture.md`](01_architecture.md) | SWC/EcuM/BswM/Mcu/MSTP | 계층과 인터페이스 |
-| [`02_startup_sequence.md`](02_startup_sequence.md) | Init → StartTest → GetStatus → hook | Startup |
-| [`03_shutdown_sequence.md`](03_shutdown_sequence.md) | StartTest → reset → 다음 startup 결과 수집 | Shutdown |
-| [`04_error_hook.md`](04_error_hook.md) | 실패 → hook → safe state | 오류 반응 |
+| [`S2_Architecture_architecture.md`](S2_Architecture_architecture.md) | SWC/EcuM/BswM/Mcu/MSTP | 계층과 인터페이스 |
+| [`S4_StartupShutdown_startup_sequence.md`](S4_StartupShutdown_startup_sequence.md) | Init → StartTest → GetStatus → hook | Startup |
+| [`S4_StartupShutdown_shutdown_sequence.md`](S4_StartupShutdown_shutdown_sequence.md) | StartTest → reset → 다음 startup 결과 수집 | Shutdown |
+| [`S5_API_error_hook.md`](S5_API_error_hook.md) | 실패 → hook → safe state | 오류 반응 |
 
 ---
 

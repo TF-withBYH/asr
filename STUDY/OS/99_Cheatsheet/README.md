@@ -166,7 +166,7 @@ RUNNING --preempt--> READY
 
 **TrustedFunction (`CallTrustedFunction`)** — SC3/SC4, Task/Cat2 ISR에서 호출, **같은 코어만**(다른 코어 `E_OS_ACCESS`), 제공 OS-App의 protection 설정으로 실행, "current application"은 호출자 유지. timing protection은 꺼지지 않으며 violation 통지는 `OsTrustedApplicationDelayTimingViolationCall`에 따라 지연. 파라미터 주소/권한 검사는 trusted function(및 RTE 경유 시 RTE) 책임.
 
-> 상세: [`../01_Concept/Trusted_NonTrusted.md`](../01_Concept/Trusted_NonTrusted.md)
+> 상세: [`../01_Concept/S3_Protection_Trusted_NonTrusted.md`](../01_Concept/S3_Protection_Trusted_NonTrusted.md)
 
 ---
 
@@ -184,7 +184,7 @@ RUNNING --preempt--> READY
 | Cross-core 가능 | `ActivateTask`, `ChainTask`, `SetEvent`, Task/Alarm/ScheduleTable 조작 API, `TerminateApplication` |
 | Cross-core 불가 | Counter 증감·조회, `CallTrustedFunction`, Resource, interrupt 제어(로컬만), `AllowAccess`/`GetTaskID` → 불가 API는 `E_OS_CORE` (단 `CallTrustedFunction`은 `E_OS_ACCESS`) |
 
-> 상세: [`../01_Concept/Core_and_Partition.md`](../01_Concept/Core_and_Partition.md)
+> 상세: [`../01_Concept/S4_MultiCore_Core_and_Partition.md`](../01_Concept/S4_MultiCore_Core_and_Partition.md)
 
 ### API
 
@@ -214,7 +214,7 @@ RUNNING --preempt--> READY
 
 | 기능 | SC1 | SC2 | SC3 | SC4 |
 |---|---|---|---|---|
-| OSEK OS / Counter / SWFRT / ScheduleTable / StackMonitoring | O | O | O | O |
+| OSEK OS / Counter / SWFRT / ScheduleTable / S3_Protection_StackMonitoring | O | O | O | O |
 | ProtectionHook | - | O | O | O |
 | Timing Protection | - | O | - | O |
 | Global time sync | - | O | - | O |
@@ -240,6 +240,8 @@ RUNNING --preempt--> READY
 
 ## 8. API 그룹
 
+> 호출 문맥(어느 문맥에서 호출 가능한지)·signature·반환값 상세: [`../05_Notes/S6_API_OS_API_Reference.md`](../05_Notes/S6_API_OS_API_Reference.md)
+
 | 그룹 | API |
 |---|---|
 | Task | `ActivateTask`, `TerminateTask`, `ChainTask`, `Schedule`, `GetTaskID`, `GetTaskState` |
@@ -259,7 +261,7 @@ RUNNING --preempt--> READY
 
 ## 9. 설정 컨테이너
 
-> OS object/구조 전체 목록과 소유·권한·설정 매핑: [`../01_Concept/OS_Entities.md`](../01_Concept/OS_Entities.md)
+> OS object/구조 전체 목록과 소유·권한·설정 매핑: [`../01_Concept/S1_Core_OS_Entities.md`](../01_Concept/S1_Core_OS_Entities.md)
 
 | 컨테이너 | 역할 |
 |---|---|
@@ -425,13 +427,16 @@ RUNNING --preempt--> READY
 
 | 주제 | 노트 |
 |---|---|
-| Exclusive Area ↔ OS/SchM | [`ExclusiveArea_SchM.md`](../05_Notes/ExclusiveArea_SchM.md) |
-| OSAL & OS↔RTE | [`OSAL_RTE_Interaction.md`](../05_Notes/OSAL_RTE_Interaction.md) |
-| Resource & Priority Ceiling | [`Resource_PriorityCeiling.md`](../05_Notes/Resource_PriorityCeiling.md) |
-| Timing Protection | [`TimingProtection.md`](../05_Notes/TimingProtection.md) |
-| Service Protection & Error/ProtectionHook | [`ServiceProtection_ErrorHandling.md`](../05_Notes/ServiceProtection_ErrorHandling.md) |
-| Stack Monitoring | [`StackMonitoring.md`](../05_Notes/StackMonitoring.md) |
-| Hook Functions + Ch9 시퀀스 | [`Hook_Functions.md`](../05_Notes/Hook_Functions.md) |
-| OS Generation & Consistency Check | [`OS_Generation_Consistency.md`](../05_Notes/OS_Generation_Consistency.md) |
-| OSEK OS ↔ AUTOSAR OS | [`OSEK_vs_AUTOSAR_OS.md`](../05_Notes/OSEK_vs_AUTOSAR_OS.md) |
-| IOC 상세 (API/semantic/callback) | [`IOC_Detail.md`](../05_Notes/IOC_Detail.md) |
+| Exclusive Area ↔ OS/SchM | [`Sx_연계_ExclusiveArea_SchM.md`](../05_Notes/Sx_연계_ExclusiveArea_SchM.md) |
+| OSAL & OS↔RTE | [`Sx_연계_OSAL_RTE_Interaction.md`](../05_Notes/Sx_연계_OSAL_RTE_Interaction.md) |
+| Resource & Priority Ceiling | [`S1_Core_Resource_PriorityCeiling.md`](../05_Notes/S1_Core_Resource_PriorityCeiling.md) |
+| Timing Protection | [`S3_Protection_TimingProtection.md`](../05_Notes/S3_Protection_TimingProtection.md) |
+| Service Protection & Error/ProtectionHook | [`S3_Protection_ServiceProtection_ErrorHandling.md`](../05_Notes/S3_Protection_ServiceProtection_ErrorHandling.md) |
+| Stack Monitoring | [`S3_Protection_StackMonitoring.md`](../05_Notes/S3_Protection_StackMonitoring.md) |
+| Hook Functions + Ch9 시퀀스 | [`S5_Scalability_Hook_Functions.md`](../05_Notes/S5_Scalability_Hook_Functions.md) |
+| OS Generation & Consistency Check | [`S6_API_OS_Generation_Consistency.md`](../05_Notes/S6_API_OS_Generation_Consistency.md) |
+| OSEK OS ↔ AUTOSAR OS | [`S1_Core_OSEK_vs_AUTOSAR_OS.md`](../05_Notes/S1_Core_OSEK_vs_AUTOSAR_OS.md) |
+| IOC 상세 (API/semantic/callback) | [`S4_MultiCore_IOC_Detail.md`](../05_Notes/S4_MultiCore_IOC_Detail.md) |
+| 주기 Task 활성화: Alarm vs Schedule Table | [`S2_Timing_Alarm_vs_ScheduleTable.md`](../05_Notes/S2_Timing_Alarm_vs_ScheduleTable.md) |
+| Fault containment (결함 격리/봉쇄) | [`S3_Protection_FaultContainment.md`](../05_Notes/S3_Protection_FaultContainment.md) |
+| OS API 호출 문맥·API별 레퍼런스 | [`S6_API_OS_API_Reference.md`](../05_Notes/S6_API_OS_API_Reference.md) |
